@@ -1,162 +1,237 @@
+﻿const nav = document.querySelector("#mainNav");
+const indicator = document.querySelector("#indicator");
+const sectionTitle = document.querySelector("#section-title");
+const navLinks = [...document.querySelectorAll(".nav-link")];
+const pageElements = [...document.querySelectorAll("[data-page]")];
+const pages = new Map(pageElements.map((page) => [page.dataset.page, page]));
+const routes = ["home", "projects", "about-me", "contact"];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const metaDescription = document.querySelector('meta[name="description"]');
 
-const indicator = document.getElementById("indicator");
-const sectionTitle = document.getElementById("section-tittle");
-const nav = document.getElementById("mainNav");
-const homePage = document.querySelector("#home");
-const aboutMePage = document.querySelector("#about-me");
-const projectsPage = document.querySelector("#projects");
-const contactPage = document.querySelector("#contact");
-const about = document.querySelector("#about");
-const experience = document.querySelector("#experience");
-const skills = document.querySelector("#skills");
-let currentAbout = about;
+const labels = {
+  home: "Inicio",
+  projects: "Proyectos",
+  "about-me": "Sobre mí",
+  contact: "Contacto",
+};
 
-const navAbout = document.querySelector("#navAbout");
-let currentPage = homePage;
-let active = document.querySelector(".activeNav")
-indicator.style.left = active.offsetLeft + 'px';
-indicator.classList.remove("invisible");
+const titles = {
+  home: "Julian Castellanos | Desarrollador fullstack",
+  projects: "Proyectos | Julian Castellanos",
+  "about-me": "Sobre mí | Julian Castellanos",
+  contact: "Contacto | Julian Castellanos",
+};
 
+const descriptions = {
+  home: "Portafolio de Julian Castellanos, desarrollador fullstack en Bogotá. Aplicaciones web y experiencias interactivas con JavaScript, C# y Java.",
+  projects:
+    "Proyectos de Julian Castellanos: e-commerce Safety for People, landing page Sailor Food y próximos trabajos.",
+  "about-me":
+    "Perfil, experiencia y habilidades de Julian Castellanos, desarrollador fullstack con experiencia en web, videojuegos y realidad extendida.",
+  contact:
+    "Contacta a Julian Castellanos por GitHub, LinkedIn o correo electrónico.",
+};
 
+const tabButtons = [...document.querySelectorAll('[role="tab"]')];
+
+let currentPage = null;
+
+function routeFromHash() {
+  const route = window.location.hash.slice(1);
+  return pages.has(route) ? route : "home";
+}
+
+function resetPageScroll() {
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+}
 
 function updateIndicator() {
-    indicator.style.left = active.offsetLeft + 'px'
+  const activeLink = navLinks.find(
+    (link) => link.getAttribute("aria-current") === "page",
+  );
 
+  if (!activeLink) {
+    return;
+  }
+
+  const navRect = nav.getBoundingClientRect();
+  const linkRect = activeLink.getBoundingClientRect();
+
+  indicator.style.left = `${linkRect.left - navRect.left - nav.clientLeft}px`;
+  indicator.style.top = `${linkRect.top - navRect.top - nav.clientTop}px`;
+  indicator.style.width = `${linkRect.width}px`;
+  indicator.style.height = `${linkRect.height}px`;
+  indicator.classList.add("is-ready");
 }
 
-function transitionMain(currentScreen, nextScreen) {
+function updateNavigation(route) {
+  navLinks.forEach((link) => {
+    if (link.dataset.target === route) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
 
-    if (currentScreen === nextScreen) { return; }
-
-    currentScreen.classList.add("opacity-0");
-
-    currentScreen.addEventListener("transitionend", () => {
-
-        nextScreen.classList.add("opacity-0");
-        nextScreen.classList.remove("hidden");
-        currentScreen.classList.remove("opacity-0");
-
-        nextScreen.classList.remove("hidden");
-        currentScreen.classList.add("hidden");
-
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-
-                nextScreen.classList.remove("opacity-0");
-
-                currentPage = nextScreen;
-
-
-            });
-        });
-
-    }, { once: true });
+  window.requestAnimationFrame(updateIndicator);
 }
 
-function transitionAbout(nextAbout) {
-    
-    currentAbout.classList.add("hidden");
-    currentAbout = nextAbout;
-    nextAbout.classList.remove("hidden");
-    
+function showPage(route, { animate = true, focus = true } = {}) {
+  const nextPage = pages.get(route);
+
+  if (!nextPage) {
+    return;
+  }
+
+  const pageChanged = currentPage !== nextPage;
+
+  pageElements.forEach((page) => {
+    page.hidden = page !== nextPage;
+    page.classList.remove("is-entering");
+  });
+
+  currentPage = nextPage;
+  sectionTitle.textContent = labels[route];
+  document.title = titles[route];
+
+  if (metaDescription) {
+    metaDescription.setAttribute("content", descriptions[route]);
+  }
+
+  updateNavigation(route);
+
+  if (pageChanged) {
+    resetPageScroll();
+    window.requestAnimationFrame(resetPageScroll);
+  }
+
+  if (animate && pageChanged && !reducedMotion.matches) {
+    nextPage.classList.add("is-entering");
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        nextPage.classList.remove("is-entering");
+      });
+    });
+  }
+
+  if (focus && pageChanged) {
+    window.requestAnimationFrame(() => {
+      const heading = nextPage.querySelector("h1, h2");
+
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+    });
+  }
 }
 
-window.addEventListener("resize", () => {
-    updateIndicator();
+function cyclePage(step) {
+  const currentRoute = routeFromHash();
+  const currentIndex = routes.indexOf(currentRoute);
+  const nextIndex = (currentIndex + step + routes.length) % routes.length;
+
+  window.location.hash = routes[nextIndex];
+}
+
+function activateTab(tab, { focus = false } = {}) {
+  tabButtons.forEach((button) => {
+    const isSelected = button === tab;
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+
+    button.setAttribute("aria-selected", String(isSelected));
+    button.tabIndex = isSelected ? 0 : -1;
+
+    if (panel) {
+      panel.hidden = !isSelected;
+    }
+  });
+
+  if (focus) {
+    tab.focus();
+  }
+}
+
+document.querySelector("#navPrev").addEventListener("click", () => {
+  cyclePage(-1);
 });
 
-function navigateTo(target) {
-    const next = nav.querySelector('[data-target="' + target + '"]');
-    if (!next || next === active) { return; }
-
-    indicator.style.left = next.offsetLeft + 'px';
-    active.classList.remove("activeNav");
-    active.classList.remove("text-black");
-    active = next;
-    active.classList.add("activeNav");
-    active.classList.add("text-black");
-
-    switch (target) {
-        case "about-me": {
-            transitionMain(currentPage, aboutMePage);
-            break;
-        }
-        case "home": {
-            transitionMain(currentPage, homePage);
-            break;
-        }
-        case "projects": {
-            transitionMain(currentPage, projectsPage);
-            break;
-        }
-        case "contact": {
-            transitionMain(currentPage, contactPage);
-            break;
-        }
-    }
-
-    sectionTitle.textContent = {
-        "home": "Inicio",
-        "projects": "Proyectos",
-        "about-me": "Sobre mí",
-        "contact": "Contacto",
-    }[target] || "Inicio";
-}
-
-nav.addEventListener("click", (e) => {
-    const target = e.target.closest(".navSection");
-    if (target) {
-        const next = target.getAttribute("data-target");
-        if (location.hash.slice(1) === next) {
-            navigateTo(next);
-        }
-    }
+document.querySelector("#navNext").addEventListener("click", () => {
+  cyclePage(1);
 });
 
 window.addEventListener("hashchange", () => {
-    navigateTo(location.hash.slice(1) || "home");
+  const route = routeFromHash();
+
+  if (route !== window.location.hash.slice(1)) {
+    window.history.replaceState(null, "", `#${route}`);
+  }
+
+  showPage(route);
 });
 
-const sections = ["home", "projects", "about-me", "contact"];
+window.addEventListener("resize", updateIndicator);
+window.addEventListener("pageshow", resetPageScroll);
 
-function cycleSection(step) {
-    const current = location.hash.slice(1);
-    let index = sections.indexOf(current);
-    if (index === -1) { index = 0; }
-    index = (index + step + sections.length) % sections.length;
-    location.hash = sections[index];
+tabButtons.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    activateTab(tab);
+  });
+
+  tab.addEventListener("keydown", (event) => {
+    const currentIndex = tabButtons.indexOf(tab);
+    let nextIndex;
+
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        nextIndex = (currentIndex + 1) % tabButtons.length;
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        nextIndex = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = tabButtons.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    activateTab(tabButtons[nextIndex], { focus: true });
+  });
+});
+
+if (tabButtons.length > 0) {
+  activateTab(
+    tabButtons.find((tab) => tab.getAttribute("aria-selected") === "true") ??
+      tabButtons[0],
+  );
 }
 
-document.getElementById("navNext").addEventListener("click", () => {
-    cycleSection(1);
-});
+const initialRoute = routeFromHash();
 
-document.getElementById("navPrev").addEventListener("click", () => {
-    cycleSection(-1);
-});
+if (!window.location.hash || !pages.has(window.location.hash.slice(1))) {
+  window.history.replaceState(null, "", `#${initialRoute}`);
+}
 
-navigateTo(location.hash.slice(1) || "home");
-navAbout.addEventListener("click", (e) => {
-    const target = e.target.closest(".option");
-    console.log(target.getAttribute("data-option"));
-    
-    if (target) {
-        switch (target.getAttribute("data-option")) {
-            case "about": {
-                
-                transitionAbout( about);
-                break;
-            }
-            case "experience": {
-                transitionAbout(experience);
-                console.log(experience);
-                
-                break;
-            }
-            case "skills": {
-                transitionAbout( skills);
-                break;
-            }
-        }
-    }
-});
+showPage(initialRoute, { animate: false, focus: false });
+
+if ("ResizeObserver" in window) {
+  const navObserver = new ResizeObserver(() => {
+    updateIndicator();
+  });
+
+  navObserver.observe(nav);
+  navLinks.forEach((link) => navObserver.observe(link));
+}
+
+if (document.fonts) {
+  document.fonts.ready.then(() => {
+    window.requestAnimationFrame(updateIndicator);
+  });
+}

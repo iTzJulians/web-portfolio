@@ -4,6 +4,9 @@
   "description": "https://www.figma.com/design/2gTzDjVJ0WsXEwL2S9VdbD/Portfolio?node-id=0-1&t=u30NMtk07F8Kgvls-1",
   "main": "main.js",
   "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
+    "lint": "eslint main.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -20,7 +23,12 @@
   "homepage": "https://github.com/iTzJulians/web-portfolio#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.3",
     "eslint": "^10.10.0",
-    "globals": "^17.12.0"
+    "globals": "^17.12.0",
+    "tailwindcss": "^4.3.3"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0"
   }
 }
