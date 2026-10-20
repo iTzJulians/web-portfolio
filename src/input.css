@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+@source "../index.html";
+@source "../main.js";
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  --color-canvas: #080a0b;
+  --color-surface: #0f1417;
+  --color-panel: #0b0f12;
+  --color-line: rgba(255, 255, 255, 0.3);
+  --color-ink: #ffffff;
+  --color-muted: #9ca3af;
+  --color-accent: #fde047;
+  --color-syntax-blue: #60a5fa;
+  --color-syntax-cyan: #a5f3fc;
+  --color-syntax-orange: #fdba74;
+  --color-syntax-red: #f87171;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-canvas font-mono text-ink antialiased;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #080a0b;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  main:focus,
+  [role="tabpanel"]:focus {
+    outline: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @supports (scrollbar-color: auto) {
+    * {
+      scrollbar-color: var(--color-line) transparent;
+      scrollbar-width: thin;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply sr-only;
+  }
+
+  .skip-link:focus {
+    @apply not-sr-only fixed left-4 top-4 z-50 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-black;
+  }
+
+  .content-rail {
+    @apply mx-auto w-full min-w-0 max-w-[1120px];
+  }
+
+  .page-bg {
+    background-image: url("./Bg.png");
+  }
+
+  @supports (background-image: image-set(url("./bg-1440.webp") type("image/webp"))) {
+    .page-bg {
+      background-image: image-set(url("./bg-1440.webp") type("image/webp"));
+    }
+  }
+
+  .nav-shell {
+    @apply sticky top-3 z-30 isolate mx-auto flex w-fit items-center rounded-lg border-2 border-white bg-canvas/80 px-2 py-1.5 backdrop-blur-sm sm:top-4 sm:px-3;
+  }
+
+  .nav-indicator {
+    @apply pointer-events-none absolute left-0 top-0 rounded-lg bg-white opacity-0 transition-all duration-200 ease-out;
+    height: 44px;
+    width: 44px;
+  }
+
+  .nav-indicator.is-ready {
+    opacity: 1;
+  }
+
+  .nav-link {
+    @apply relative z-10 flex size-11 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/15 hover:text-white active:bg-white/25;
+  }
+
+  .nav-link[aria-current="page"] {
+    @apply text-black hover:bg-transparent hover:text-black;
+  }
+
+  .nav-arrow {
+    @apply relative z-10 hidden size-11 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/15 hover:text-white sm:flex;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 text-base font-bold text-white transition-colors sm:min-h-14;
+  }
+
+  .btn-primary {
+    @apply border-2 border-white px-8 hover:bg-white/10;
+  }
+
+  .btn-secondary {
+    @apply rounded-2xl bg-white/15 hover:bg-white/30;
+  }
+
+  .icon-button {
+    @apply inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white transition-colors hover:bg-white/30 sm:size-14;
+  }
+
+  .panel {
+    @apply rounded-lg border-2 border-white bg-black/30;
+  }
+
+  .tab {
+    @apply flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-sm px-0.5 py-2 text-[11px] text-white transition-colors hover:bg-white/15 hover:text-white sm:w-full sm:flex-none sm:px-3 sm:text-sm lg:justify-start;
+  }
+
+  .tab[aria-selected="true"] {
+    @apply bg-white/15;
+  }
+
+  .project-card {
+    @apply transition-colors hover:bg-white/10 focus-visible:border-white/60;
+  }
+
+  .contact-card {
+    @apply transition-colors hover:bg-white/10 focus-visible:border-white/60;
+  }
+
+  .page {
+    @apply transition-[opacity,transform] duration-200 ease-out;
+  }
+
+  .page[hidden] {
+    display: none !important;
+  }
+
+  .page.is-entering {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  .ascii-wrap {
+    container-type: inline-size;
+  }
+
+  .ascii-frame {
+    @apply mx-auto w-fit max-w-full rounded-lg border-2 border-white bg-black p-1 sm:p-2;
+  }
+
+  .ascii-portrait,
+  .ascii-name {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0;
+    letter-spacing: 0;
+    margin: 0;
+    white-space: pre;
+  }
+
+  .ascii-portrait {
+    font-size: 3px;
+    line-height: 0.5;
+  }
+
+  .ascii-name {
+    font-size: 4px;
+    line-height: 1;
+  }
+
+  @supports (font-size: 1cqi) {
+    .ascii-portrait {
+      font-size: min(5px, 0.98cqi);
+    }
+
+    .ascii-name {
+      font-size: min(8px, 1.14cqi);
+    }
+  }
+
+  .code-window {
+    @apply max-w-full min-w-0 overflow-x-auto p-4 text-[11px] leading-6 tracking-[0.1px] sm:p-5 sm:text-xs;
+  }
+
+  .code {
+    counter-reset: line;
+    display: block;
+    margin: 0;
+    min-width: max-content;
+    font-family: var(--font-mono);
+  }
+
+  .code-line {
+    position: relative;
+    display: block;
+    min-height: 1.5rem;
+    padding-left: 3.25rem;
+    white-space: pre;
+  }
+
+  .code-line::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2.5rem;
+    counter-increment: line;
+    content: counter(line);
+    border-right: 2px solid #ffffff;
+    color: var(--color-muted);
+    padding-right: 0.75rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 639px) {
+  .code {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .code-line {
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+  }
+
+  .about-code {
+    padding-inline: 0.75rem;
+  }
+
+  .about-code .code-line {
+    padding-left: 2.75rem;
+  }
+
+  .about-code .code-line::before {
+    width: 2.25rem;
+  }
+
+  .skills-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skills-table,
+  .skills-table tbody,
+  .skills-table tr,
+  .skills-table th,
+  .skills-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .skills-table tr {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+  }
+
+  .skills-table tr + tr {
+    margin-top: 0.5rem;
+  }
+
+  .skills-table th,
+  .skills-table td {
+    border: 0;
+    padding: 0;
+  }
+
+  .skills-table th[scope="row"] {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .skills-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.125rem;
+    font-size: 0.875rem;
+  }
+
+  .skills-table td::before {
+    content: attr(data-label);
+    color: var(--color-muted);
+  }
+}
