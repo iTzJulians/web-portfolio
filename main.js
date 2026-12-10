@@ -16,18 +16,18 @@ const labels = {
 };
 
 const titles = {
-  home: "Julian Castellanos | Desarrollador fullstack",
+  home: "Julian Castellanos | Desarrollador Unity y XR",
   projects: "Proyectos | Julian Castellanos",
   "about-me": "Sobre mí | Julian Castellanos",
   contact: "Contacto | Julian Castellanos",
 };
 
 const descriptions = {
-  home: "Portafolio de Julian Castellanos, desarrollador fullstack en Bogotá. Aplicaciones web y experiencias interactivas con JavaScript, C# y Java.",
+  home: "Portafolio de Julian Castellanos, desarrollador de videojuegos y realidad extendida (VR, AR, MR) con Unity y C# en Bogotá.",
   projects:
-    "Proyectos de Julian Castellanos: e-commerce Safety for People, landing page Sailor Food y próximos trabajos.",
+    "Videojuegos de Julian Castellanos en game jams y prototipos (Don´t look behind you, Swappy and Switch, Dungeon Onslaught y más), además de proyectos web.",
   "about-me":
-    "Perfil, experiencia y habilidades de Julian Castellanos, desarrollador fullstack con experiencia en web, videojuegos y realidad extendida.",
+    "Perfil, experiencia y habilidades de Julian Castellanos, desarrollador Unity con experiencia en videojuegos, realidad extendida y desarrollo web.",
   contact:
     "Contacta a Julian Castellanos por GitHub, LinkedIn o correo electrónico.",
 };
