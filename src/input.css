@@ -163,7 +163,7 @@
   }
 
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 text-base font-bold text-white transition-colors sm:min-h-14;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-5 text-sm font-bold text-white transition-colors sm:min-h-14 sm:px-6 sm:text-base;
   }
 
   .btn-primary {
@@ -175,7 +175,7 @@
   }
 
   .icon-button {
-    @apply inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white transition-colors hover:bg-white/30 sm:size-14;
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white transition-colors hover:bg-white/30 sm:size-14;
   }
 
   .panel {
@@ -183,11 +183,54 @@
   }
 
   .tab {
-    @apply flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-sm px-0.5 py-2 text-[11px] text-white transition-colors hover:bg-white/15 hover:text-white sm:w-full sm:flex-none sm:px-3 sm:text-sm lg:justify-start;
+    @apply flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-sm px-0.5 py-1.5 text-[11px] text-white transition-colors hover:bg-white/15 hover:text-white sm:px-3 sm:text-sm lg:min-h-11 lg:w-full lg:flex-none lg:justify-start;
   }
 
   .tab[aria-selected="true"] {
     @apply bg-white/15;
+  }
+
+  .segment-tab {
+    @apply min-h-9 rounded-sm px-3 text-xs text-white transition-colors hover:bg-white/15 sm:text-sm;
+  }
+
+  .segment-tab[aria-selected="true"] {
+    @apply bg-white text-black hover:bg-white;
+  }
+
+  .carousel {
+    --per-view: 1;
+  }
+
+  @media (min-width: 640px) {
+    .carousel {
+      --per-view: 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .carousel {
+      --per-view: 3;
+    }
+  }
+
+  .carousel-track {
+    @apply relative flex h-full gap-3 transition-transform duration-300 ease-out;
+    touch-action: pan-y;
+  }
+
+  .carousel-slide {
+    flex: 0 0 calc((100% - (var(--visible, 1) - 1) * 0.75rem) / var(--visible, 1));
+    min-width: 0;
+    height: 100%;
+  }
+
+  .pager {
+    @apply flex shrink-0 items-center justify-center gap-3 font-mono text-xs text-gray-300 sm:text-sm;
+  }
+
+  .pager-button {
+    @apply inline-flex size-9 items-center justify-center rounded-md border-2 border-white text-white transition-colors hover:bg-white/15 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent;
   }
 
   .project-card {
@@ -215,6 +258,20 @@
     container-type: inline-size;
   }
 
+  /* The portrait takes whatever height the home page has left over. */
+  .portrait-box {
+    container-type: size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @container (max-height: 96px) {
+    .portrait-box .ascii-frame {
+      display: none;
+    }
+  }
+
   .ascii-frame {
     @apply mx-auto w-fit max-w-full rounded-lg border-2 border-white bg-black p-1 sm:p-2;
   }
@@ -240,8 +297,9 @@
   }
 
   @supports (font-size: 1cqi) {
+    /* 160 columns x 159 rows: 96em wide and 79.5em tall, plus the frame. */
     .ascii-portrait {
-      font-size: min(5px, 0.98cqi);
+      font-size: min(5px, calc((100cqw - 24px) / 96), calc((100cqh - 24px) / 79.5));
     }
 
     .ascii-name {
@@ -250,7 +308,7 @@
   }
 
   .code-window {
-    @apply max-w-full min-w-0 overflow-x-auto p-4 text-[11px] leading-6 tracking-[0.1px] sm:p-5 sm:text-xs;
+    @apply max-w-full min-w-0 overflow-hidden p-4 text-[11px] leading-6 tracking-[0.1px] sm:p-5 sm:text-xs;
   }
 
   .code {

@@ -43,9 +43,9 @@
     <div class="page-bg fixed inset-0 -z-20 bg-cover bg-center" aria-hidden="true"></div>
     <div class="fixed inset-0 -z-10 bg-black/70 backdrop-blur-sm" aria-hidden="true"></div>
 
-    <div class="relative mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col p-3 sm:p-6">
+    <div class="relative mx-auto flex h-dvh w-full max-w-[1440px] flex-col p-2 sm:p-6">
         <main id="main-content" tabindex="-1"
-            class="flex w-full flex-1 flex-col rounded-lg border-0 border-white bg-black/20 px-4 py-4 sm:border-2 sm:px-6 sm:py-5 lg:px-8">
+            class="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-lg border-0 border-white bg-black/20 px-3 py-2 sm:border-2 sm:px-6 sm:py-5 lg:px-8">
             <nav id="mainNav" class="nav-shell" aria-label="Navegación principal">
                 <div id="indicator" class="nav-indicator" aria-hidden="true"></div>
                 <ul class="relative z-10 flex items-center justify-center gap-2 sm:gap-4 md:gap-6">
@@ -94,16 +94,16 @@
                 </ul>
             </nav>
 
-            <div class="mx-auto flex w-full items-center gap-2 py-3 text-white before:h-px before:flex-1 before:bg-white after:h-px after:flex-1 after:bg-white sm:w-3/4 md:w-1/2"
+            <div class="mx-auto flex w-full shrink-0 items-center gap-2 py-2 text-white sm:py-3 before:h-px before:flex-1 before:bg-white after:h-px after:flex-1 after:bg-white sm:w-3/4 md:w-1/2"
                 aria-hidden="true">
                 <p id="section-title" class="font-mono">Inicio</p>
             </div>
 
-            <div class="flex flex-1 flex-col">
-                <section id="home" class="page flex flex-1 flex-col justify-center gap-6 py-4 sm:py-6" data-page="home"
+            <div class="flex min-h-0 flex-1 flex-col">
+                <section id="home" class="page flex min-h-0 flex-1 flex-col py-2 sm:py-4" data-page="home"
                     aria-labelledby="home-title">
-                    <div class="content-rail grid w-full items-center gap-6 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-10">
-                        <div class="ascii-wrap min-w-0">
+                    <div class="content-rail flex min-h-0 flex-1 flex-col justify-center gap-3 sm:gap-6 lg:grid lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:items-center lg:gap-10">
+                        <div class="portrait-box min-h-0 min-w-0 flex-1 lg:h-full">
                             <div class="ascii-frame">
                                 <pre class="ascii-portrait text-white" aria-hidden="true">
 ########*::::::::::::::::::::::+*###############################################################################################################################
@@ -268,7 +268,7 @@
 ###############++:::::::::::::::::::::::::..::::............::.::::##=.::......:::::::.:.:.....:##::::...:.::::::::::....:...:....:...:..........:..*###########</pre>
                             </div>
                         </div>
-                        <div class="flex min-w-0 flex-col gap-4 text-white">
+                        <div class="flex min-w-0 shrink-0 flex-col gap-2 text-white sm:gap-4">
                             <h1 id="home-title" class="text-xl text-white sm:text-2xl">
                                 ¡Hola! soy Julian<span class="sr-only">, desarrollador Unity y XR, Bogotá, Colombia</span>
                             </h1>
@@ -298,20 +298,20 @@
 </span>
                                 </pre>
                             </div>
-                            <p class="max-w-[56ch] text-base leading-7 sm:text-lg sm:leading-8 lg:text-xl">
+                            <p class="max-w-[56ch] text-sm leading-6 sm:text-lg sm:leading-8 lg:text-xl">
                                 Desarrollador de videojuegos y experiencias de
                                 <span class="text-accent">realidad virtual, aumentada y mixta</span> con
                                 <span class="text-accent">Unity</span> y <span class="text-accent">C#</span>.
                                 Experiencia en aplicaciones XR con Meta XR, juegos educativos y game jams, con
                                 base en desarrollo web. Bogotá, Colombia.
                             </p>
-                            <p class="flex max-w-[56ch] items-center gap-2 text-sm text-gray-300 sm:text-base">
+                            <p class="flex max-w-[56ch] items-center gap-2 text-xs text-gray-300 sm:text-base">
                                 <span class="text-accent" aria-hidden="true">★</span>
                                 1.er puesto en Realidad Extendida, SENASOFT 2024
                             </p>
-                            <div class="mt-1 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-                                <a href="#projects" class="btn btn-primary w-full sm:w-auto">Proyectos</a>
-                                <a href="#about-me" class="btn btn-secondary w-full sm:w-auto">Sobre mí</a>
+                            <div class="mt-1 flex flex-wrap items-center gap-2">
+                                <a href="#projects" class="btn btn-primary">Proyectos</a>
+                                <a href="#about-me" class="btn btn-secondary">Sobre mí</a>
                                 <div class="flex gap-2">
                                     <a href="https://github.com/iTzJulians" target="_blank" rel="noopener noreferrer"
                                         class="icon-button" aria-label="GitHub de Julian Castellanos">
@@ -338,259 +338,272 @@
                     </div>
                 </section>
 
-                <section id="projects" class="page flex flex-1 flex-col gap-4 py-2 sm:py-4" data-page="projects"
+                <section id="projects" class="page flex min-h-0 flex-1 flex-col py-1 sm:py-3" data-page="projects"
                     aria-labelledby="projects-title" hidden>
                     <h2 id="projects-title" class="sr-only">Proyectos</h2>
-                    <div class="content-rail flex flex-col gap-8">
-                    <section class="flex flex-col gap-3" aria-labelledby="games-title">
-                        <div class="flex flex-wrap items-baseline justify-between gap-2">
-                            <h3 id="games-title" class="font-mono text-sm uppercase tracking-wider text-gray-300">Videojuegos</h3>
+                    <div class="content-rail flex min-h-0 flex-1 flex-col gap-2 sm:gap-3">
+                        <div class="flex shrink-0 items-center justify-between gap-2">
+                            <div class="flex gap-1 rounded-md border-2 border-white p-1" role="tablist" aria-label="Tipo de proyecto">
+                                <button type="button" class="segment-tab" id="tab-games" role="tab" aria-selected="true"
+                                    aria-controls="projects-games" tabindex="0">Videojuegos</button>
+                                <button type="button" class="segment-tab" id="tab-web" role="tab" aria-selected="false"
+                                    aria-controls="projects-web" tabindex="-1">Web</button>
+                            </div>
                             <a href="https://itzjulian-14.itch.io/" target="_blank" rel="noopener noreferrer"
-                                class="text-sm text-blue-300 underline-offset-4 hover:text-white hover:underline">Ver todo en itch.io</a>
+                                class="text-xs text-blue-300 underline-offset-4 hover:text-white hover:underline sm:text-sm">Todo en itch.io</a>
                         </div>
-                        <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                            <a href="https://haru-anm.itch.io/dont-look-behind-you" target="_blank" rel="noopener noreferrer"
-                                class="project-card panel group flex flex-col overflow-hidden md:col-span-2 lg:col-span-3 lg:flex-row">
-                                <div class="relative w-full shrink-0 overflow-hidden lg:w-[58%]">
-                                    <img src="./assets/games/dont-look-behind-you.jpg" width="960" height="540"
-                                        alt="Captura de Don´t look behind you: un niño en una calle nocturna pixel art mientras una sombra lo acecha"
-                                        class="aspect-[16/10] w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0 lg:aspect-auto lg:h-full"
-                                        loading="lazy" decoding="async">
-                                </div>
-                                <div class="flex flex-1 flex-col gap-3 p-4 sm:p-5">
-                                    <p class="font-mono text-xs uppercase tracking-wider text-blue-300">Destacado</p>
-                                    <h4 class="text-xl font-bold text-yellow-300 sm:text-2xl">Don´t look behind you</h4>
-                                    <p class="max-w-[65ch] text-sm leading-6 text-gray-300">Plataformero runner de misterio en pixel art 2.5D: un niño debe apagar todas las luces de su casa antes de llegar a la cama mientras un monstruo lo acecha en la oscuridad. Hecho en 100 horas con arte, música y sonido 100% propios.</p>
-                                    <p class="text-sm text-gray-300"><span class="text-accent">Rol:</span> Programación · equipo de 3</p>
-                                    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
-                                        <span>4D4H Game Jam 2025</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>plataformas</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>2.5D</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>Windows</span>
-                                    </div>
-                                    <span class="mt-auto flex items-center gap-2 pt-4 text-blue-300 transition-colors group-hover:text-white">
-                                        <svg width="20" height="20" aria-hidden="true">
-                                            <use href="./assets/sprite.svg#gamepad"></use>
-                                        </svg>
-                                        Ver en itch.io
-                                    </span>
-                                </div>
-                            </a>
-                            <a href="https://norajulia.itch.io/swappy-and-switch" target="_blank" rel="noopener noreferrer"
-                                class="project-card panel group flex flex-col overflow-hidden">
-                                <div class="relative w-full shrink-0 overflow-hidden">
-                                    <img src="./assets/games/swappy-and-switch.jpg" width="960" height="640"
-                                        alt="Portada de Swappy and Switch con dos personajes enmascarados"
-                                        class="aspect-[16/10] w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0"
-                                        loading="lazy" decoding="async">
-                                </div>
-                                <div class="flex flex-1 flex-col gap-3 p-4">
-                                    <h4 class="text-xl font-bold text-yellow-300">Swappy and Switch</h4>
-                                    <p class="text-sm leading-5 text-gray-400">Juego multijugador cooperativo para dos personas en el mismo teclado: cada personaje salta y cambia de máscara para avanzar.</p>
-                                    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
-                                        <span>Global Game Jam 2026</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>cooperativo</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>Windows</span>
-                                    </div>
-                                    <span class="mt-auto flex items-center gap-2 pt-4 text-blue-300 transition-colors group-hover:text-white">
-                                        <svg width="20" height="20" aria-hidden="true">
-                                            <use href="./assets/sprite.svg#gamepad"></use>
-                                        </svg>
-                                        Ver en itch.io
-                                    </span>
-                                </div>
-                            </a>
-                            <a href="https://itzjulian-14.itch.io/onslaught-dungeon" target="_blank" rel="noopener noreferrer"
-                                class="project-card panel group flex flex-col overflow-hidden">
-                                <div class="relative w-full shrink-0 overflow-hidden">
-                                    <img src="./assets/games/dungeon-onslaught.jpg" width="960" height="540"
-                                        alt="Pantalla de inicio de Dungeon Onslaught: un caballero pixel art con un hacha en una mazmorra"
-                                        class="aspect-[16/10] w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0"
-                                        loading="lazy" decoding="async">
-                                </div>
-                                <div class="flex flex-1 flex-col gap-3 p-4">
-                                    <h4 class="text-xl font-bold text-yellow-300">Dungeon Onslaught</h4>
-                                    <p class="text-sm leading-5 text-gray-400">Prototipo de combate por oleadas hecho en 48 horas como prueba técnica para una entrevista, con inventario funcional y sistema de guardado que persiste los objetos recogidos.</p>
-                                    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
-                                        <span>prueba técnica</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>48 h</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>inventario</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>guardado</span>
-                                    </div>
-                                    <span class="mt-auto flex items-center gap-2 pt-4 text-blue-300 transition-colors group-hover:text-white">
-                                        <svg width="20" height="20" aria-hidden="true">
-                                            <use href="./assets/sprite.svg#gamepad"></use>
-                                        </svg>
-                                        Ver en itch.io
-                                    </span>
-                                </div>
-                            </a>
-                            <a href="https://zamaoz98.itch.io/last-shot-i-swear-bogota" target="_blank" rel="noopener noreferrer"
-                                class="project-card panel group flex flex-col overflow-hidden">
-                                <div class="relative w-full shrink-0 overflow-hidden">
-                                    <img src="./assets/games/last-shot.jpg" width="630" height="500"
-                                        alt="Portada de Last Shot, I Swear con un personaje pixel art frente a una calle de Bogotá"
-                                        class="aspect-[16/10] w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0"
-                                        loading="lazy" decoding="async">
-                                </div>
-                                <div class="flex flex-1 flex-col gap-3 p-4">
-                                    <h4 class="text-xl font-bold text-yellow-300">Last Shot, I Swear [Bogotá]</h4>
-                                    <p class="text-sm leading-5 text-gray-400">Aventura caótica y con humor: lleva a un personaje ebrio a su trabajo a tiempo, esquivando autos y trampas por la ciudad con controles torpes a propósito.</p>
-                                    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
-                                        <span>Women Game Jam 2025</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>aventura</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>Windows</span>
-                                    </div>
-                                    <span class="mt-auto flex items-center gap-2 pt-4 text-blue-300 transition-colors group-hover:text-white">
-                                        <svg width="20" height="20" aria-hidden="true">
-                                            <use href="./assets/sprite.svg#gamepad"></use>
-                                        </svg>
-                                        Ver en itch.io
-                                    </span>
-                                </div>
-                            </a>
-                            <a href="https://itzjulian-14.itch.io/bubble-duck" target="_blank" rel="noopener noreferrer"
-                                class="project-card panel group flex flex-col overflow-hidden">
-                                <div class="relative w-full shrink-0 overflow-hidden">
-                                    <img src="./assets/games/bubble-duck.jpg" width="960" height="540"
-                                        alt="Portada de Bubble Duck con un pato de hule coronado y una esponja"
-                                        class="aspect-[16/10] w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0"
-                                        loading="lazy" decoding="async">
-                                </div>
-                                <div class="flex flex-1 flex-col gap-3 p-4">
-                                    <h4 class="text-xl font-bold text-yellow-300">Bubble Duck</h4>
-                                    <p class="text-sm leading-5 text-gray-400">Multijugador local hecho en 24 horas: recoge burbujas para crecer y saca a tu oponente de la bañera.</p>
-                                    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
-                                        <span>Global Game Jam 2025</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>multijugador local</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>Windows</span>
-                                    </div>
-                                    <span class="mt-auto flex items-center gap-2 pt-4 text-blue-300 transition-colors group-hover:text-white">
-                                        <svg width="20" height="20" aria-hidden="true">
-                                            <use href="./assets/sprite.svg#gamepad"></use>
-                                        </svg>
-                                        Ver en itch.io
-                                    </span>
-                                </div>
-                            </a>
-                            <a href="https://haru-anm.itch.io/little-jack" target="_blank" rel="noopener noreferrer"
-                                class="project-card panel group flex flex-col overflow-hidden">
-                                <div class="relative w-full shrink-0 overflow-hidden">
-                                    <img src="./assets/games/little-jack.jpg" width="630" height="500"
-                                        alt="Portada de Little Jack con pedazos de queso"
-                                        class="aspect-[16/10] w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0"
-                                        loading="lazy" decoding="async">
-                                </div>
-                                <div class="flex flex-1 flex-col gap-3 p-4">
-                                    <h4 class="text-xl font-bold text-yellow-300">Little Jack</h4>
-                                    <p class="text-sm leading-5 text-gray-400">Un ratón atrapado en una lavadora debe enfrentarse a un pato de hule, armado solo con un botón y una aguja, para escapar.</p>
-                                    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
-                                        <span>Boss Rush Jam 2025</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>aventura</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>Windows</span>
-                                    </div>
-                                    <span class="mt-auto flex items-center gap-2 pt-4 text-blue-300 transition-colors group-hover:text-white">
-                                        <svg width="20" height="20" aria-hidden="true">
-                                            <use href="./assets/sprite.svg#gamepad"></use>
-                                        </svg>
-                                        Ver en itch.io
-                                    </span>
-                                </div>
-                            </a>
+                        <div id="projects-games" class="carousel flex min-h-0 flex-1 flex-col gap-2 sm:gap-3" data-carousel role="tabpanel" aria-labelledby="tab-games">
+                            <div class="min-h-0 flex-1 overflow-hidden" data-viewport>
+                                <ul class="carousel-track" data-track aria-label="Videojuegos">
+                                    <li class="carousel-slide">
+                                        <a href="https://haru-anm.itch.io/dont-look-behind-you" target="_blank" rel="noopener noreferrer"
+                                            class="project-card panel group flex h-full flex-col overflow-hidden">
+                                            <div class="relative min-h-16 flex-1 overflow-hidden bg-black">
+                                                <img src="./assets/games/dont-look-behind-you.jpg" width="960" height="540"
+                                                    alt="Captura de Don´t look behind you: un niño en una calle nocturna pixel art mientras una sombra lo acecha"
+                                                    class="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0" loading="lazy" decoding="async">
+                                            </div>
+                                            <div class="flex shrink-0 flex-col gap-2 p-3 sm:p-4">
+                                                <p class="font-mono text-xs uppercase tracking-wider text-blue-300">Destacado</p>
+                                                <h3 class="text-lg font-bold text-yellow-300 sm:text-xl">Don´t look behind you</h3>
+                                                <p class="line-clamp-3 text-sm leading-5 text-gray-400">Plataformero runner de misterio en pixel art 2.5D: un niño debe apagar todas las luces de su casa antes de llegar a la cama mientras un monstruo lo acecha en la oscuridad. Hecho en 100 horas con arte, música y sonido 100% propios.</p>
+                                                <p class="text-sm text-gray-300"><span class="text-accent">Rol:</span> Programación · equipo de 3</p>
+                                                <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
+                                                    <span>4D4H Game Jam 2025</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>plataformas</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>2.5D</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>Windows</span>
+                                                </p>
+                                                <span class="flex items-center gap-2 pt-1 text-sm text-blue-300 transition-colors group-hover:text-white">
+                                                    <svg width="18" height="18" aria-hidden="true"><use href="./assets/sprite.svg#gamepad"></use></svg>
+                                                    Ver en itch.io
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="carousel-slide">
+                                        <a href="https://norajulia.itch.io/swappy-and-switch" target="_blank" rel="noopener noreferrer"
+                                            class="project-card panel group flex h-full flex-col overflow-hidden">
+                                            <div class="relative min-h-16 flex-1 overflow-hidden bg-black">
+                                                <img src="./assets/games/swappy-and-switch.jpg" width="960" height="640"
+                                                    alt="Portada de Swappy and Switch con dos personajes enmascarados"
+                                                    class="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0" loading="lazy" decoding="async">
+                                            </div>
+                                            <div class="flex shrink-0 flex-col gap-2 p-3 sm:p-4">
+                                                <h3 class="text-lg font-bold text-yellow-300 sm:text-xl">Swappy and Switch</h3>
+                                                <p class="line-clamp-3 text-sm leading-5 text-gray-400">Juego multijugador cooperativo para dos personas en el mismo teclado: cada personaje salta y cambia de máscara para avanzar.</p>
+                                                <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
+                                                    <span>Global Game Jam 2026</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>cooperativo</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>Windows</span>
+                                                </p>
+                                                <span class="flex items-center gap-2 pt-1 text-sm text-blue-300 transition-colors group-hover:text-white">
+                                                    <svg width="18" height="18" aria-hidden="true"><use href="./assets/sprite.svg#gamepad"></use></svg>
+                                                    Ver en itch.io
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="carousel-slide">
+                                        <a href="https://itzjulian-14.itch.io/onslaught-dungeon" target="_blank" rel="noopener noreferrer"
+                                            class="project-card panel group flex h-full flex-col overflow-hidden">
+                                            <div class="relative min-h-16 flex-1 overflow-hidden bg-black">
+                                                <img src="./assets/games/dungeon-onslaught.jpg" width="960" height="540"
+                                                    alt="Pantalla de inicio de Dungeon Onslaught: un caballero pixel art con un hacha en una mazmorra"
+                                                    class="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0" loading="lazy" decoding="async">
+                                            </div>
+                                            <div class="flex shrink-0 flex-col gap-2 p-3 sm:p-4">
+                                                <h3 class="text-lg font-bold text-yellow-300 sm:text-xl">Dungeon Onslaught</h3>
+                                                <p class="line-clamp-3 text-sm leading-5 text-gray-400">Prototipo de combate por oleadas hecho en 48 horas como prueba técnica para una entrevista, con inventario funcional y sistema de guardado que persiste los objetos recogidos.</p>
+                                                <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
+                                                    <span>prueba técnica</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>48 h</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>inventario</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>guardado</span>
+                                                </p>
+                                                <span class="flex items-center gap-2 pt-1 text-sm text-blue-300 transition-colors group-hover:text-white">
+                                                    <svg width="18" height="18" aria-hidden="true"><use href="./assets/sprite.svg#gamepad"></use></svg>
+                                                    Ver en itch.io
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="carousel-slide">
+                                        <a href="https://zamaoz98.itch.io/last-shot-i-swear-bogota" target="_blank" rel="noopener noreferrer"
+                                            class="project-card panel group flex h-full flex-col overflow-hidden">
+                                            <div class="relative min-h-16 flex-1 overflow-hidden bg-black">
+                                                <img src="./assets/games/last-shot.jpg" width="630" height="500"
+                                                    alt="Portada de Last Shot, I Swear con un personaje pixel art frente a una calle de Bogotá"
+                                                    class="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0" loading="lazy" decoding="async">
+                                            </div>
+                                            <div class="flex shrink-0 flex-col gap-2 p-3 sm:p-4">
+                                                <h3 class="text-lg font-bold text-yellow-300 sm:text-xl">Last Shot, I Swear [Bogotá]</h3>
+                                                <p class="line-clamp-3 text-sm leading-5 text-gray-400">Aventura caótica y con humor: lleva a un personaje ebrio a su trabajo a tiempo, esquivando autos y trampas por la ciudad con controles torpes a propósito.</p>
+                                                <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
+                                                    <span>Women Game Jam 2025</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>aventura</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>Windows</span>
+                                                </p>
+                                                <span class="flex items-center gap-2 pt-1 text-sm text-blue-300 transition-colors group-hover:text-white">
+                                                    <svg width="18" height="18" aria-hidden="true"><use href="./assets/sprite.svg#gamepad"></use></svg>
+                                                    Ver en itch.io
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="carousel-slide">
+                                        <a href="https://itzjulian-14.itch.io/bubble-duck" target="_blank" rel="noopener noreferrer"
+                                            class="project-card panel group flex h-full flex-col overflow-hidden">
+                                            <div class="relative min-h-16 flex-1 overflow-hidden bg-black">
+                                                <img src="./assets/games/bubble-duck.jpg" width="960" height="540"
+                                                    alt="Portada de Bubble Duck con un pato de hule coronado y una esponja"
+                                                    class="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0" loading="lazy" decoding="async">
+                                            </div>
+                                            <div class="flex shrink-0 flex-col gap-2 p-3 sm:p-4">
+                                                <h3 class="text-lg font-bold text-yellow-300 sm:text-xl">Bubble Duck</h3>
+                                                <p class="line-clamp-3 text-sm leading-5 text-gray-400">Multijugador local hecho en 24 horas: recoge burbujas para crecer y saca a tu oponente de la bañera.</p>
+                                                <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
+                                                    <span>Global Game Jam 2025</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>multijugador local</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>Windows</span>
+                                                </p>
+                                                <span class="flex items-center gap-2 pt-1 text-sm text-blue-300 transition-colors group-hover:text-white">
+                                                    <svg width="18" height="18" aria-hidden="true"><use href="./assets/sprite.svg#gamepad"></use></svg>
+                                                    Ver en itch.io
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="carousel-slide">
+                                        <a href="https://haru-anm.itch.io/little-jack" target="_blank" rel="noopener noreferrer"
+                                            class="project-card panel group flex h-full flex-col overflow-hidden">
+                                            <div class="relative min-h-16 flex-1 overflow-hidden bg-black">
+                                                <img src="./assets/games/little-jack.jpg" width="630" height="500"
+                                                    alt="Portada de Little Jack con pedazos de queso"
+                                                    class="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0" loading="lazy" decoding="async">
+                                            </div>
+                                            <div class="flex shrink-0 flex-col gap-2 p-3 sm:p-4">
+                                                <h3 class="text-lg font-bold text-yellow-300 sm:text-xl">Little Jack</h3>
+                                                <p class="line-clamp-3 text-sm leading-5 text-gray-400">Un ratón atrapado en una lavadora debe enfrentarse a un pato de hule, armado solo con un botón y una aguja, para escapar.</p>
+                                                <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
+                                                    <span>Boss Rush Jam 2025</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>aventura</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>Windows</span>
+                                                </p>
+                                                <span class="flex items-center gap-2 pt-1 text-sm text-blue-300 transition-colors group-hover:text-white">
+                                                    <svg width="18" height="18" aria-hidden="true"><use href="./assets/sprite.svg#gamepad"></use></svg>
+                                                    Ver en itch.io
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pager" data-controls hidden>
+                                <button type="button" class="pager-button" data-prev aria-label="Proyecto anterior">
+                                    <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-left"></use></svg>
+                                </button>
+                                <span data-status aria-live="polite">1 / 1</span>
+                                <button type="button" class="pager-button" data-next aria-label="Proyecto siguiente">
+                                    <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-right"></use></svg>
+                                </button>
+                            </div>
                         </div>
-                    </section>
-
-                    <section class="flex flex-col gap-3" aria-labelledby="web-title">
-                        <div class="flex flex-wrap items-baseline justify-between gap-2">
-                            <h3 id="web-title" class="font-mono text-sm uppercase tracking-wider text-gray-300">Otros proyectos · Web</h3>
+                        <div id="projects-web" class="carousel flex min-h-0 flex-1 flex-col gap-2 sm:gap-3" data-carousel role="tabpanel" aria-labelledby="tab-web" hidden>
+                            <div class="min-h-0 flex-1 overflow-hidden" data-viewport>
+                                <ul class="carousel-track" data-track aria-label="Proyectos web">
+                                    <li class="carousel-slide">
+                                        <a href="https://github.com/generation-classes/Safety-for-people" target="_blank" rel="noopener noreferrer"
+                                            class="project-card panel group flex h-full flex-col overflow-hidden">
+                                            <div class="relative min-h-16 flex-1 overflow-hidden bg-black">
+                                                <picture>
+                                                    <source type="image/webp" srcset="./assets/safety-for-people-600.webp 600w, ./assets/safety-for-people-900.webp 900w, ./assets/safety-for-people-1485.webp 1485w"
+                                                        sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw">
+                                                    <img src="./assets/safety%20mockup.png" width="1485" height="704"
+                                                        alt="Interfaz de Safety for People en computadora, tablet y celular"
+                                                        class="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0" loading="lazy" decoding="async">
+                                                </picture>
+                                            </div>
+                                            <div class="flex shrink-0 flex-col gap-2 p-3 sm:p-4">
+                                                <h3 class="text-lg font-bold text-yellow-300 sm:text-xl">Safety for People</h3>
+                                                <p class="line-clamp-3 text-sm leading-5 text-gray-400">E-commerce de equipos de seguridad, proyecto final en grupo del bootcamp de Generation Colombia, con carrito de compras, autenticación y panel de administración.</p>
+                                                <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
+                                                    <span>javascript</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>java</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>postgresql</span>
+                                                </p>
+                                                <span class="flex items-center gap-2 pt-1 text-sm text-blue-300 transition-colors group-hover:text-white">
+                                                    <svg width="18" height="18" aria-hidden="true"><use href="./assets/sprite.svg#github"></use></svg>
+                                                    Ver repositorio
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="carousel-slide">
+                                        <a href="https://github.com/lizethcarosilva/hackathon_uno" target="_blank" rel="noopener noreferrer"
+                                            class="project-card panel group flex h-full flex-col overflow-hidden">
+                                            <div class="relative min-h-16 flex-1 overflow-hidden bg-black">
+                                                <picture>
+                                                    <source type="image/webp" srcset="./assets/sailor-food-600.webp 600w, ./assets/sailor-food-900.webp 900w, ./assets/sailor-food-1444.webp 1444w"
+                                                        sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw">
+                                                    <img src="./assets/Sailor%20food.jpg" width="1444" height="720"
+                                                        alt="Landing page Sailor Food en laptop, tablet y celular"
+                                                        class="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0" loading="lazy" decoding="async">
+                                                </picture>
+                                            </div>
+                                            <div class="flex shrink-0 flex-col gap-2 p-3 sm:p-4">
+                                                <h3 class="text-lg font-bold text-yellow-300 sm:text-xl">Sailor Food</h3>
+                                                <p class="line-clamp-3 text-sm leading-5 text-gray-400">Landing page de comida japonesa con temática anime, creada en una hackatón de 8 horas.</p>
+                                                <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
+                                                    <span>javascript</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>css</span>
+                                                    <span class="text-gray-600" aria-hidden="true">·</span>
+                                                    <span>html</span>
+                                                </p>
+                                                <span class="flex items-center gap-2 pt-1 text-sm text-blue-300 transition-colors group-hover:text-white">
+                                                    <svg width="18" height="18" aria-hidden="true"><use href="./assets/sprite.svg#github"></use></svg>
+                                                    Ver repositorio
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="pager" data-controls hidden>
+                                <button type="button" class="pager-button" data-prev aria-label="Proyecto anterior">
+                                    <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-left"></use></svg>
+                                </button>
+                                <span data-status aria-live="polite">1 / 1</span>
+                                <button type="button" class="pager-button" data-next aria-label="Proyecto siguiente">
+                                    <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-right"></use></svg>
+                                </button>
+                            </div>
                         </div>
-                        <div class="grid gap-3 lg:grid-cols-2">
-                            <a href="https://github.com/generation-classes/Safety-for-people" target="_blank" rel="noopener noreferrer"
-                                class="project-card panel group flex flex-col overflow-hidden sm:flex-row">
-                                <div class="relative w-full shrink-0 overflow-hidden sm:w-2/5">
-                                    <picture class="block h-full w-full">
-                                        <source type="image/webp"
-                                            srcset="./assets/safety-for-people-600.webp 600w, ./assets/safety-for-people-900.webp 900w, ./assets/safety-for-people-1485.webp 1485w"
-                                            sizes="(min-width: 768px) 50vw, 100vw">
-                                        <img src="./assets/safety%20mockup.png" width="1485" height="704"
-                                            alt="Interfaz de Safety for People en computadora, tablet y celular"
-                                            class="aspect-[16/10] h-full w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0"
-                                            loading="lazy" decoding="async">
-                                    </picture>
-                                </div>
-                                <div class="flex flex-1 flex-col gap-2 p-4">
-                                    <h4 class="text-lg font-bold text-yellow-300">Safety for People</h4>
-                                    <p class="text-sm leading-5 text-gray-400">E-commerce de equipos de seguridad, proyecto final en grupo del bootcamp de Generation Colombia, con carrito de compras, autenticación y panel de administración.</p>
-                                    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
-                                        <span>javascript</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>java</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>postgresql</span>
-                                    </div>
-                                    <span class="mt-auto flex items-center gap-2 pt-4 text-blue-300 transition-colors group-hover:text-white">
-                                        <svg width="20" height="20" aria-hidden="true">
-                                            <use href="./assets/sprite.svg#github"></use>
-                                        </svg>
-                                        Ver repositorio
-                                    </span>
-                                </div>
-                            </a>
-                            <a href="https://github.com/lizethcarosilva/hackathon_uno" target="_blank" rel="noopener noreferrer"
-                                class="project-card panel group flex flex-col overflow-hidden sm:flex-row">
-                                <div class="relative w-full shrink-0 overflow-hidden sm:w-2/5">
-                                    <picture class="block h-full w-full">
-                                        <source type="image/webp"
-                                            srcset="./assets/sailor-food-600.webp 600w, ./assets/sailor-food-900.webp 900w, ./assets/sailor-food-1444.webp 1444w"
-                                            sizes="(min-width: 768px) 50vw, 100vw">
-                                        <img src="./assets/Sailor%20food.jpg" width="1444" height="720"
-                                            alt="Landing page Sailor Food en laptop, tablet y celular"
-                                            class="aspect-[16/10] h-full w-full object-cover object-center grayscale transition duration-500 group-hover:grayscale-0"
-                                            loading="lazy" decoding="async">
-                                    </picture>
-                                </div>
-                                <div class="flex flex-1 flex-col gap-2 p-4">
-                                    <h4 class="text-lg font-bold text-yellow-300">Sailor Food</h4>
-                                    <p class="text-sm leading-5 text-gray-400">Landing page de comida japonesa con temática anime, creada en una hackatón de 8 horas.</p>
-                                    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
-                                        <span>javascript</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>css</span>
-                                        <span class="text-gray-600" aria-hidden="true">·</span>
-                                        <span>html</span>
-                                    </div>
-                                    <span class="mt-auto flex items-center gap-2 pt-4 text-blue-300 transition-colors group-hover:text-white">
-                                        <svg width="20" height="20" aria-hidden="true">
-                                            <use href="./assets/sprite.svg#github"></use>
-                                        </svg>
-                                        Ver repositorio
-                                    </span>
-                                </div>
-                            </a>
-                        </div>
-                    </section>
                     </div>
                 </section>
-                <section id="about-me" class="page flex flex-1 flex-col gap-4 py-2 sm:py-4" data-page="about-me"
+                <section id="about-me" class="page flex min-h-0 flex-1 flex-col py-1 sm:py-3" data-page="about-me"
                     aria-labelledby="about-title" hidden>
                     <h2 id="about-title" class="sr-only">Sobre mí</h2>
-                    <div class="content-rail flex flex-col items-center gap-3 lg:flex-row lg:items-start lg:justify-center">
-                        <aside class="panel flex w-full shrink-0 flex-col p-2 sm:p-6 lg:sticky lg:top-24 lg:w-80">
-                            <div class="hidden flex-col gap-4 sm:flex">
+                    <div class="content-rail flex min-h-0 flex-1 flex-col gap-2 sm:gap-3 lg:flex-row lg:justify-center">
+                        <aside class="panel flex w-full shrink-0 flex-col p-1.5 lg:w-80 lg:self-start lg:p-6">
+                            <div class="hidden flex-col gap-4 lg:flex">
                                 <pre class="font-mono text-[8px] leading-[10px] font-extrabold text-blue-300"
                                     aria-hidden="true">  _____        __
   \_   \_ __  / _| ___
@@ -604,15 +617,15 @@
                                     <p>Bogotá, Colombia <span class="font-light text-gray-500">• Ubicación</span></p>
                                 </div>
                             </div>
-                            <div class="hidden h-px w-11/12 self-center bg-white sm:my-6 sm:block"></div>
-                            <div class="flex w-full flex-col gap-4 text-center sm:text-left">
-                                <pre class="hidden font-mono text-[8px] leading-[10px] font-extrabold text-blue-300 sm:block"
+                            <div class="hidden h-px w-11/12 self-center bg-white lg:my-6 lg:block"></div>
+                            <div class="flex w-full flex-col gap-4 text-center lg:text-left">
+                                <pre class="hidden font-mono text-[8px] leading-[10px] font-extrabold text-blue-300 lg:block"
                                     aria-hidden="true"> __           _   _
 / _\ ___  ___| |_(_) ___  _ __
 \ \ / _ \/ __| __| |/ _ \| '_ \
 _\ \  __/ (__| |_| | (_) | | | |
 \__/\___|\___|\__|_|\___/|_| |_|</pre>
-                                <div class="flex w-full flex-row gap-1 sm:flex-col" role="tablist"
+                                <div class="flex w-full flex-row gap-1 lg:flex-col" role="tablist"
                                     aria-label="Secciones de sobre mí">
                                     <button type="button" class="tab" id="tab-about" role="tab" aria-selected="true"
                                         aria-controls="panel-about" tabindex="0">Perfil</button>
@@ -625,22 +638,40 @@ _\ \  __/ (__| |_| | (_) | | | |
                             </div>
                         </aside>
 
-                        <div class="w-full min-w-0 max-w-lg space-y-3">
-                            <section id="panel-about" class="panel overflow-hidden" role="tabpanel"
+                        <div class="flex min-h-0 w-full min-w-0 flex-1 flex-col lg:max-w-xl">
+                            <section id="panel-about" class="panel flex min-h-0 flex-col overflow-hidden pb-2" role="tabpanel" data-paginate=".code-line"
                                 aria-labelledby="tab-about" tabindex="0">
-                                <section class="code-window about-code" aria-label="Perfil en formato HTML"
+                                <section class="code-window about-code min-h-0" data-viewport aria-label="Perfil en formato HTML"
                                     tabindex="0"><pre class="code sm:hidden"><span class="code-line"><span class="text-blue-400">&lt;div</span> <span class="text-cyan-200">class=</span><span class="text-orange-300">"about-me"</span><span class="text-blue-400">&gt;&lt;p&gt;</span></span><span class="code-line"> Soy desarrollador de</span><span class="code-line"> software enfocado en</span><span class="code-line"> crear productos digitales</span><span class="code-line"> funcionales, intuitivos</span><span class="code-line"> y atractivos, desde</span><span class="code-line"> aplicaciones web hasta</span><span class="code-line"> entornos interactivos. Me</span><span class="code-line"> caracteriza entender el</span><span class="code-line"> porqué de las tecnologías</span><span class="code-line"> que uso, lo que me permite</span><span class="code-line"> aprender rápido y adaptarme</span><span class="code-line"> a nuevas herramientas</span><span class="code-line"> y entornos. Disfruto</span><span class="code-line"> resolver problemas,</span><span class="code-line"> evaluar alternativas</span><span class="code-line"> y convertir ideas en</span><span class="code-line"> productos digitales que</span><span class="code-line"> generan valor, ya sea</span><span class="code-line"> como aplicación o como</span><span class="code-line"> experiencia interactiva.</span><span class="code-line"><span class="text-blue-400">&lt;/p&gt;&lt;/div&gt;</span></span></pre><pre class="code hidden sm:block"><span class="code-line"><span class="text-blue-400">&lt;div</span> <span class="text-cyan-200">class=</span><span class="text-orange-300">"about-me"</span><span class="text-blue-400">&gt;</span></span><span class="code-line">  <span class="text-blue-400">&lt;p&gt;</span></span><span class="code-line">    Soy desarrollador de software enfocado en crear</span><span class="code-line">    productos digitales funcionales, intuitivos y</span><span class="code-line">    atractivos, desde aplicaciones web hasta entornos</span><span class="code-line">    interactivos.</span><span class="code-line">    Me caracteriza entender el porqué de las tecnologías</span><span class="code-line">    que uso, lo que me permite aprender rápido y</span><span class="code-line">    adaptarme a nuevas herramientas y entornos.</span><span class="code-line">    Disfruto resolver problemas, evaluar alternativas</span><span class="code-line">    y convertir ideas en productos digitales que</span><span class="code-line">    generan valor, ya sea como aplicación</span><span class="code-line">    o como experiencia interactiva.</span><span class="code-line">  <span class="text-blue-400">&lt;/p&gt;</span></span><span class="code-line"><span class="text-blue-400">&lt;/div&gt;</span></span></pre></section>
+                                <div class="pager pt-2" data-controls hidden>
+                                    <button type="button" class="pager-button" data-prev aria-label="Perfil: página anterior">
+                                        <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-left"></use></svg>
+                                    </button>
+                                    <span data-status aria-live="polite">1 / 1</span>
+                                    <button type="button" class="pager-button" data-next aria-label="Perfil: página siguiente">
+                                        <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-right"></use></svg>
+                                    </button>
+                                </div>
                             </section>
 
-                            <section id="panel-experience" class="panel overflow-hidden" role="tabpanel"
+                            <section id="panel-experience" class="panel flex min-h-0 flex-col overflow-hidden pb-2" role="tabpanel" data-paginate=".code-line"
                                 aria-labelledby="tab-experience" tabindex="0" hidden>
-                                <section class="code-window about-code" aria-label="Experiencia en formato Markdown"
+                                <section class="code-window about-code min-h-0" data-viewport aria-label="Experiencia en formato Markdown"
                                     tabindex="0"><pre class="code sm:hidden"><span class="code-line"><span class="text-red-400"># Experiencia Laboral</span></span><span class="code-line"><span class="text-yellow-400">### Desarrollador Unity</span></span><span class="code-line"><span class="text-yellow-400">**Innovatech VR** |</span></span><span class="code-line"><span class="text-yellow-400">*Sep 2025 – Jun 2026*</span></span><span class="code-line">- Desarrollo de aplicaciones</span><span class="code-line">  VR, AR y MR para</span><span class="code-line">  formación en SST.</span><span class="code-line">- Implementación de</span><span class="code-line">  sistemas reutilizables</span><span class="code-line">  integrados en Meta XR.</span><span class="code-line">- Trabajo en equipo</span><span class="code-line">  multidisciplinario con Git</span><span class="code-line">  y metodologías ágiles.</span><span class="code-line">---</span><span class="code-line"><span class="text-yellow-400">### Desarrollador de Videojuegos</span></span><span class="code-line"><span class="text-yellow-400">**Disruptive IT** |</span></span><span class="code-line"><span class="text-yellow-400">*Jul 2024 – May 2025*</span></span><span class="code-line">- Creación de un videojuego</span><span class="code-line">  educativo multijugador de</span><span class="code-line">  cartas para matemáticas.</span><span class="code-line">- Producción de un</span><span class="code-line">  videojuego 2D enfocado</span><span class="code-line">  en educación ambiental.</span><span class="code-line">- Coordinación técnica con</span><span class="code-line">  Git y metodologías ágiles.</span><span class="code-line"><span class="text-red-300">*SENASOFT 2024:*</span></span><span class="code-line"><span class="text-red-300">1.er puesto en la categoría</span></span><span class="code-line"><span class="text-red-300">Realidad Extendida.</span></span></pre><pre class="code hidden sm:block"><span class="code-line"><span class="text-red-400"># Experiencia Laboral</span></span><span class="code-line"></span><span class="code-line"><span class="text-yellow-400">### Desarrollador Unity</span></span><span class="code-line"><span class="text-yellow-400">**Innovatech VR** | *Sep 2025 – Jun 2026*</span></span><span class="code-line">- Desarrollo de aplicaciones VR, AR y MR para</span><span class="code-line">  formación en SST.</span><span class="code-line">- Implementación de sistemas reutilizables integrados</span><span class="code-line">  en Meta XR.</span><span class="code-line">- Trabajo en equipo multidisciplinario con Git y</span><span class="code-line">  metodologías ágiles.</span><span class="code-line"></span><span class="code-line">---</span><span class="code-line"></span><span class="code-line"><span class="text-yellow-400">### Desarrollador de Videojuegos</span></span><span class="code-line"><span class="text-yellow-400">**Disruptive IT** | *Jul 2024 – May 2025*</span></span><span class="code-line">- Creación de un videojuego educativo multijugador de</span><span class="code-line">  cartas para matemáticas.</span><span class="code-line">- Producción de un videojuego 2D enfocado en educación</span><span class="code-line">  ambiental.</span><span class="code-line">- Coordinación técnica con Git y metodologías ágiles.</span><span class="code-line"></span><span class="code-line"><span class="text-red-300">*SENASOFT 2024:* 1.er puesto en la categoría</span></span><span class="code-line"><span class="text-red-300">Realidad Extendida.</span></span></pre></section>
+                                <div class="pager pt-2" data-controls hidden>
+                                    <button type="button" class="pager-button" data-prev aria-label="Experiencia: página anterior">
+                                        <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-left"></use></svg>
+                                    </button>
+                                    <span data-status aria-live="polite">1 / 1</span>
+                                    <button type="button" class="pager-button" data-next aria-label="Experiencia: página siguiente">
+                                        <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-right"></use></svg>
+                                    </button>
+                                </div>
                             </section>
 
-                            <section id="panel-skills" class="panel overflow-hidden" role="tabpanel"
+                            <section id="panel-skills" class="panel flex min-h-0 flex-col overflow-hidden pb-2" role="tabpanel" data-paginate="tbody tr"
                                 aria-labelledby="tab-skills" tabindex="0" hidden>
-                                <div class="p-3 sm:p-4">
+                                <div class="min-h-0 overflow-hidden p-3 sm:p-4" data-viewport>
                                     <table class="skills-table w-full text-left text-xs sm:text-sm">
                                         <caption class="sr-only">Habilidades técnicas</caption>
                                         <thead class="font-bold text-white">
@@ -766,17 +797,27 @@ _\ \  __/ (__| |_| | (_) | | | |
                                         </tbody>
                                     </table>
                                 </div>
+                                <div class="pager pt-2" data-controls hidden>
+                                    <button type="button" class="pager-button" data-prev aria-label="Habilidades: página anterior">
+                                        <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-left"></use></svg>
+                                    </button>
+                                    <span data-status aria-live="polite">1 / 1</span>
+                                    <button type="button" class="pager-button" data-next aria-label="Habilidades: página siguiente">
+                                        <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-right"></use></svg>
+                                    </button>
+                                </div>
                             </section>
                         </div>
                     </div>
                 </section>
 
-                <section id="contact" class="page flex flex-1 flex-col justify-center gap-4 py-2 sm:py-4"
+                <section id="contact" class="page flex min-h-0 flex-1 flex-col justify-center py-1 sm:py-3"
                     data-page="contact" aria-labelledby="contact-title" hidden>
                     <h2 id="contact-title" class="sr-only">Contacto</h2>
-                    <div class="content-rail grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+                    <div class="content-rail flex min-h-0 flex-col gap-2" data-paginate=".contact-card">
+                    <div class="grid min-h-0 gap-3 overflow-hidden md:grid-cols-2 lg:grid-cols-4" data-viewport>
                         <a href="https://github.com/iTzJulians" target="_blank" rel="noopener noreferrer"
-                            class="contact-card panel flex min-h-24 flex-col items-center justify-center gap-3 p-6 text-center">
+                            class="contact-card panel flex items-center gap-4 px-4 py-3 sm:min-h-24 sm:flex-col sm:justify-center sm:gap-3 sm:p-6 sm:text-center">
                             <svg width="40" height="40" aria-hidden="true">
                                 <use href="./assets/sprite.svg#github"></use>
                             </svg>
@@ -785,7 +826,7 @@ _\ \  __/ (__| |_| | (_) | | | |
                         </a>
                         <a href="https://www.linkedin.com/in/julian-castellanos-/" target="_blank"
                             rel="noopener noreferrer"
-                            class="contact-card panel flex min-h-24 flex-col items-center justify-center gap-3 p-6 text-center">
+                            class="contact-card panel flex items-center gap-4 px-4 py-3 sm:min-h-24 sm:flex-col sm:justify-center sm:gap-3 sm:p-6 sm:text-center">
                             <svg width="40" height="40" aria-hidden="true">
                                 <use href="./assets/sprite.svg#linkedin"></use>
                             </svg>
@@ -793,7 +834,7 @@ _\ \  __/ (__| |_| | (_) | | | |
                             <p class="text-sm text-gray-400">Julian Castellanos</p>
                         </a>
                         <a href="https://itzjulian-14.itch.io/" target="_blank" rel="noopener noreferrer"
-                            class="contact-card panel flex min-h-24 flex-col items-center justify-center gap-3 p-6 text-center">
+                            class="contact-card panel flex items-center gap-4 px-4 py-3 sm:min-h-24 sm:flex-col sm:justify-center sm:gap-3 sm:p-6 sm:text-center">
                             <svg width="40" height="40" aria-hidden="true">
                                 <use href="./assets/sprite.svg#gamepad"></use>
                             </svg>
@@ -801,7 +842,7 @@ _\ \  __/ (__| |_| | (_) | | | |
                             <p class="text-sm text-gray-400">Rakkun Games</p>
                         </a>
                         <a href="mailto:itzjulian14@gmail.com"
-                            class="contact-card panel flex min-h-24 flex-col items-center justify-center gap-3 p-6 text-center">
+                            class="contact-card panel flex items-center gap-4 px-4 py-3 sm:min-h-24 sm:flex-col sm:justify-center sm:gap-3 sm:p-6 sm:text-center">
                             <svg width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor"
                                 stroke-width="1.5" viewBox="0 0 24 24">
                                 <rect x="3" y="5" width="18" height="14" rx="2"></rect>
@@ -810,6 +851,16 @@ _\ \  __/ (__| |_| | (_) | | | |
                             <h3 class="text-xl font-bold text-yellow-300">Email</h3>
                             <p class="text-sm break-all text-gray-400">itzjulian14@gmail.com</p>
                         </a>
+                    </div>
+                    <div class="pager" data-controls hidden>
+                        <button type="button" class="pager-button" data-prev aria-label="Contactos anteriores">
+                            <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-left"></use></svg>
+                        </button>
+                        <span data-status aria-live="polite">1 / 1</span>
+                        <button type="button" class="pager-button" data-next aria-label="Contactos siguientes">
+                            <svg width="20" height="20" aria-hidden="true"><use href="./assets/sprite.svg#chevron-right"></use></svg>
+                        </button>
+                    </div>
                     </div>
                 </section>
             </div>

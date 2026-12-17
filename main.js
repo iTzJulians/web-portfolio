@@ -34,6 +34,216 @@ const descriptions = {
 
 const tabButtons = [...document.querySelectorAll('[role="tab"]')];
 
+// Nothing in the terminal scrolls: content that doesn't fit goes into
+// carousels (cards) or paginators (lists and code listings).
+
+function setupControls(root, onStep) {
+  const controls = root.querySelector("[data-controls]");
+  const ui = {
+    controls,
+    prev: controls.querySelector("[data-prev]"),
+    next: controls.querySelector("[data-next]"),
+    status: controls.querySelector("[data-status]"),
+  };
+
+  ui.prev.addEventListener("click", () => onStep(-1));
+  ui.next.addEventListener("click", () => onStep(1));
+
+  return ui;
+}
+
+function updateControls(ui, index, total) {
+  ui.controls.hidden = total <= 1;
+  ui.status.textContent = `${index + 1} / ${total}`;
+  ui.prev.disabled = index === 0;
+  ui.next.disabled = index >= total - 1;
+}
+
+// Horizontal card carousel: shows --per-view cards and moves one card at a time.
+class Carousel {
+  constructor(root) {
+    this.root = root;
+    this.viewport = root.querySelector("[data-viewport]");
+    this.track = root.querySelector("[data-track]");
+    this.slides = [...this.track.children];
+    this.index = 0;
+    this.count = 1;
+    this.ui = setupControls(root, (step) => this.go(this.index + step));
+    this.bindSwipe();
+
+    // Focus can scroll an overflow:hidden box; keep the track in place.
+    this.viewport.addEventListener("scroll", () => {
+      this.viewport.scrollLeft = 0;
+    });
+  }
+
+  perView() {
+    const value = Number.parseInt(
+      getComputedStyle(this.root).getPropertyValue("--per-view"),
+      10,
+    );
+
+    return Math.max(1, Math.min(value || 1, this.slides.length));
+  }
+
+  layout() {
+    if (!this.root.offsetParent) {
+      return;
+    }
+
+    this.count = this.perView();
+    this.root.style.setProperty("--visible", String(this.count));
+    this.go(this.index);
+  }
+
+  go(index) {
+    const positions = this.slides.length - this.count + 1;
+
+    this.index = Math.max(0, Math.min(index, positions - 1));
+    this.track.style.transform = `translateX(${-this.slides[this.index].offsetLeft}px)`;
+    this.slides.forEach((slide, i) => {
+      slide.inert = i < this.index || i >= this.index + this.count;
+    });
+    updateControls(this.ui, this.index, positions);
+  }
+
+  bindSwipe() {
+    let startX = null;
+
+    this.viewport.addEventListener("pointerdown", (event) => {
+      startX = event.pointerType === "mouse" ? null : event.clientX;
+    });
+    this.viewport.addEventListener("pointerup", (event) => {
+      if (startX === null) {
+        return;
+      }
+
+      const distance = event.clientX - startX;
+
+      startX = null;
+
+      if (Math.abs(distance) > 40) {
+        this.go(this.index + (distance < 0 ? 1 : -1));
+      }
+    });
+    this.viewport.addEventListener("pointercancel", () => {
+      startX = null;
+    });
+  }
+}
+
+// Splits a list into pages that fit the height left in the terminal.
+class Paginator {
+  constructor(root) {
+    this.root = root;
+    this.viewport = root.querySelector("[data-viewport]");
+    this.selector = root.dataset.paginate;
+    this.index = 0;
+    this.items = [];
+    this.pages = [];
+    this.ui = setupControls(root, (step) => this.show(this.index + step));
+  }
+
+  visibleItems() {
+    return [...this.viewport.querySelectorAll(this.selector)].filter(
+      (item) => getComputedStyle(item.parentElement).display !== "none",
+    );
+  }
+
+  bottomLimit() {
+    const rect = this.viewport.getBoundingClientRect();
+    const style = getComputedStyle(this.viewport);
+
+    return (
+      rect.bottom -
+      Number.parseFloat(style.borderBottomWidth) -
+      Number.parseFloat(style.paddingBottom)
+    );
+  }
+
+  // Index after the last item that fits when the page starts at `start`.
+  endOfPage(start) {
+    this.items.forEach((item, i) => {
+      item.hidden = i < start;
+    });
+
+    const limit = this.bottomLimit();
+    let end = start;
+
+    while (
+      end < this.items.length &&
+      this.items[end].getBoundingClientRect().bottom <= limit + 1
+    ) {
+      end += 1;
+    }
+
+    return Math.max(end, start + 1);
+  }
+
+  layout() {
+    if (!this.root.offsetParent) {
+      return;
+    }
+
+    this.items = this.visibleItems();
+    this.pages = [];
+    this.ui.controls.hidden = true;
+
+    if (this.items.length === 0) {
+      return;
+    }
+
+    if (this.endOfPage(0) >= this.items.length) {
+      this.pages.push([0, this.items.length]);
+    } else {
+      this.ui.controls.hidden = false;
+
+      for (let start = 0; start < this.items.length; ) {
+        const end = this.endOfPage(start);
+
+        this.pages.push([start, end]);
+        start = end;
+      }
+    }
+
+    this.show(this.index);
+  }
+
+  show(index) {
+    this.index = Math.max(0, Math.min(index, this.pages.length - 1));
+
+    const [start, end] = this.pages[this.index];
+
+    this.items.forEach((item, i) => {
+      item.hidden = i < start || i >= end;
+    });
+    // Keeps line numbers of code listings continuous across pages.
+    this.items[0].parentElement.style.counterReset = `line ${start}`;
+    updateControls(this.ui, this.index, this.pages.length);
+  }
+}
+
+const carousels = [...document.querySelectorAll("[data-carousel]")].map(
+  (root) => new Carousel(root),
+);
+const paginators = [...document.querySelectorAll("[data-paginate]")].map(
+  (root) => new Paginator(root),
+);
+let layoutFrame = 0;
+
+function runLayouts() {
+  carousels.forEach((carousel) => carousel.layout());
+  paginators.forEach((paginator) => paginator.layout());
+}
+
+// Lays out right away, then once more on the next frame in case styles or
+// fonts were still settling.
+function refreshLayouts() {
+  runLayouts();
+  window.cancelAnimationFrame(layoutFrame);
+  layoutFrame = window.requestAnimationFrame(runLayouts);
+}
+
 let currentPage = null;
 
 function routeFromHash() {
@@ -99,6 +309,7 @@ function showPage(route, { animate = true, focus = true } = {}) {
   }
 
   updateNavigation(route);
+  refreshLayouts();
 
   if (pageChanged) {
     resetPageScroll();
@@ -134,8 +345,13 @@ function cyclePage(step) {
   window.location.hash = routes[nextIndex];
 }
 
+function tabsOf(tab) {
+  const list = tab.closest('[role="tablist"]');
+  return tabButtons.filter((button) => button.closest('[role="tablist"]') === list);
+}
+
 function activateTab(tab, { focus = false } = {}) {
-  tabButtons.forEach((button) => {
+  tabsOf(tab).forEach((button) => {
     const isSelected = button === tab;
     const panel = document.getElementById(button.getAttribute("aria-controls"));
 
@@ -150,6 +366,8 @@ function activateTab(tab, { focus = false } = {}) {
   if (focus) {
     tab.focus();
   }
+
+  refreshLayouts();
 }
 
 document.querySelector("#navPrev").addEventListener("click", () => {
@@ -179,39 +397,44 @@ tabButtons.forEach((tab) => {
   });
 
   tab.addEventListener("keydown", (event) => {
-    const currentIndex = tabButtons.indexOf(tab);
+    const group = tabsOf(tab);
+    const currentIndex = group.indexOf(tab);
     let nextIndex;
 
     switch (event.key) {
       case "ArrowRight":
       case "ArrowDown":
-        nextIndex = (currentIndex + 1) % tabButtons.length;
+        nextIndex = (currentIndex + 1) % group.length;
         break;
       case "ArrowLeft":
       case "ArrowUp":
-        nextIndex = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
+        nextIndex = (currentIndex - 1 + group.length) % group.length;
         break;
       case "Home":
         nextIndex = 0;
         break;
       case "End":
-        nextIndex = tabButtons.length - 1;
+        nextIndex = group.length - 1;
         break;
       default:
         return;
     }
 
     event.preventDefault();
-    activateTab(tabButtons[nextIndex], { focus: true });
+    activateTab(group[nextIndex], { focus: true });
   });
 });
 
-if (tabButtons.length > 0) {
-  activateTab(
-    tabButtons.find((tab) => tab.getAttribute("aria-selected") === "true") ??
-      tabButtons[0],
-  );
-}
+document.querySelectorAll('[role="tablist"]').forEach((list) => {
+  const group = tabButtons.filter((tab) => list.contains(tab));
+
+  if (group.length > 0) {
+    activateTab(
+      group.find((tab) => tab.getAttribute("aria-selected") === "true") ??
+        group[0],
+    );
+  }
+});
 
 const initialRoute = routeFromHash();
 
@@ -233,5 +456,13 @@ if ("ResizeObserver" in window) {
 if (document.fonts) {
   document.fonts.ready.then(() => {
     window.requestAnimationFrame(updateIndicator);
+    refreshLayouts();
   });
+}
+
+if ("ResizeObserver" in window) {
+  const layoutObserver = new ResizeObserver(() => refreshLayouts());
+  pageElements.forEach((page) => layoutObserver.observe(page));
+} else {
+  window.addEventListener("resize", refreshLayouts);
 }
