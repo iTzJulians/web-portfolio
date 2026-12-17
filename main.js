@@ -228,6 +228,7 @@ function refreshLayouts() {
 const LANG_KEY = "lang";
 const TRANSLATED_ATTRS = ["aria-label", "alt", "data-label"];
 const SKIP_TEXT = "script, style, pre, #section-title, [data-i18n-html]";
+const langSwitch = document.querySelector(".lang-switch");
 const langButtons = [...document.querySelectorAll("[data-lang]")];
 const originalText = new Map();
 const originalAttrs = [];
@@ -387,6 +388,8 @@ function showPage(route, { animate = true, focus = true } = {}) {
 
   currentPage = nextPage;
   updateRouteText(route);
+  // The language switch only lives on the home page.
+  langSwitch.hidden = route !== "home";
 
   updateNavigation(route);
   refreshLayouts();

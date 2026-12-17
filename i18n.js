@@ -18,7 +18,7 @@ export const meta = {
     descriptions: {
       home: "Portafolio de Julian Castellanos, desarrollador de videojuegos y realidad extendida (VR, AR, MR) con Unity y C# en Bogotá.",
       projects:
-        "Videojuegos de Julian Castellanos en game jams y prototipos (Don´t look behind you, Swappy and Switch, Dungeon Onslaught y más), además de proyectos web.",
+        "Videojuegos de Julian Castellanos en game jams y prototipos (Don´t look behind you, Swappy and Switch, Dungeon Onslaught y más).",
       "about-me":
         "Perfil, experiencia y habilidades de Julian Castellanos, desarrollador Unity con experiencia en videojuegos, realidad extendida y desarrollo web.",
       contact:
@@ -41,7 +41,7 @@ export const meta = {
     descriptions: {
       home: "Portfolio of Julian Castellanos, a game and extended reality (VR, AR, MR) developer working with Unity and C# in Bogotá.",
       projects:
-        "Games by Julian Castellanos from game jams and prototypes (Don´t look behind you, Swappy and Switch, Dungeon Onslaught and more), plus web projects.",
+        "Games by Julian Castellanos from game jams and prototypes (Don´t look behind you, Swappy and Switch, Dungeon Onslaught and more).",
       "about-me":
         "Profile, experience and skills of Julian Castellanos, a Unity developer with experience in games, extended reality and web development.",
       contact: "Reach Julian Castellanos on GitHub, LinkedIn or by email.",
@@ -69,15 +69,12 @@ const text = {
     "1st place in Extended Reality, SENASOFT 2024",
 
   // Projects
-  "Tipo de proyecto": "Project type",
   Videojuegos: "Games",
   "Todo en itch.io": "All on itch.io",
-  "Proyectos web": "Web projects",
   Destacado: "Featured",
   "Rol:": "Role:",
   "Programación · equipo de 3": "Programming · team of 3",
   "Ver en itch.io": "View on itch.io",
-  "Ver repositorio": "View repository",
   "Proyecto anterior": "Previous project",
   "Proyecto siguiente": "Next project",
   plataformas: "platformer",
@@ -100,10 +97,6 @@ const text = {
     "Local multiplayer game made in 24 hours: collect bubbles to grow and knock your opponent out of the bathtub.",
   "Un ratón atrapado en una lavadora debe enfrentarse a un pato de hule, armado solo con un botón y una aguja, para escapar.":
     "A mouse trapped in a washing machine must face a rubber duck, armed only with a button and a needle, to escape.",
-  "E-commerce de equipos de seguridad, proyecto final en grupo del bootcamp de Generation Colombia, con carrito de compras, autenticación y panel de administración.":
-    "Safety equipment e-commerce, the team capstone project of the Generation Colombia bootcamp, with a shopping cart, authentication and an admin dashboard.",
-  "Landing page de comida japonesa con temática anime, creada en una hackatón de 8 horas.":
-    "Anime-themed Japanese food landing page, built in an 8-hour hackathon.",
 
   "Captura de Don´t look behind you: un niño en una calle nocturna pixel art mientras una sombra lo acecha":
     "Don´t look behind you screenshot: a boy on a pixel art street at night while a shadow stalks him",
@@ -116,10 +109,6 @@ const text = {
   "Portada de Bubble Duck con un pato de hule coronado y una esponja":
     "Bubble Duck cover art with a crowned rubber duck and a sponge",
   "Portada de Little Jack con pedazos de queso": "Little Jack cover art with pieces of cheese",
-  "Interfaz de Safety for People en computadora, tablet y celular":
-    "Safety for People interface on desktop, tablet and phone",
-  "Landing page Sailor Food en laptop, tablet y celular":
-    "Sailor Food landing page on laptop, tablet and phone",
 
   // About me
   "• Nombre": "• Name",

@@ -17,7 +17,7 @@ Portafolio de videojuegos y experiencias de realidad extendida (VR, AR, MR) hech
 Sitio personal de una sola página con estética de terminal: retrato y títulos en arte ASCII, tipografía monoespaciada y navegación entre secciones sin recargar la página.
 
 - **Inicio:** presentación y el 1.er puesto en Realidad Extendida de SENASOFT 2024.
-- **Proyectos:** juegos publicados en itch.io, creados en game jams (Global Game Jam, Women Game Jam, 4D4H, Boss Rush Jam) y como pruebas técnicas, más una sección secundaria de proyectos web.
+- **Proyectos:** juegos publicados en itch.io, creados en game jams (Global Game Jam, Women Game Jam, 4D4H, Boss Rush Jam) y como pruebas técnicas.
 - **Sobre mí:** perfil, experiencia como desarrollador Unity y de videojuegos, y habilidades técnicas.
 - **Contacto:** GitHub, LinkedIn, itch.io y correo.
 
