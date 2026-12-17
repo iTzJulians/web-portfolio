@@ -94,9 +94,15 @@
                 </ul>
             </nav>
 
-            <div class="mx-auto mt-2 flex w-full shrink-0 items-center gap-2 py-2 text-white sm:mt-4 sm:py-3 short:sm:mt-3 before:h-px before:flex-1 before:bg-white after:h-px after:flex-1 after:bg-white sm:w-3/4 md:w-1/2"
-                aria-hidden="true">
-                <p id="section-title" class="font-mono">Inicio</p>
+            <div class="relative mt-2 flex w-full shrink-0 items-center gap-3 sm:mt-4 short:sm:mt-3">
+                <div class="flex min-w-0 flex-1 items-center gap-2 py-2 text-white sm:mx-auto sm:w-2/3 sm:flex-none sm:py-3 md:w-1/2 before:h-px before:flex-1 before:bg-white after:h-px after:flex-1 after:bg-white"
+                    aria-hidden="true">
+                    <p id="section-title" class="font-mono">Inicio</p>
+                </div>
+                <div class="lang-switch sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2" role="group" aria-label="Idioma">
+                    <button type="button" class="lang-option" data-lang="es" aria-pressed="true" lang="es">ES</button>
+                    <button type="button" class="lang-option" data-lang="en" aria-pressed="false" lang="en">EN</button>
+                </div>
             </div>
 
             <div class="flex min-h-0 flex-1 flex-col">
@@ -269,11 +275,11 @@
                             </div>
                         </div>
                         <div class="flex min-w-0 shrink-0 flex-col gap-2 text-white sm:gap-4 short:sm:gap-2">
-                            <h1 id="home-title" class="text-xl text-white sm:text-2xl short:sm:text-xl">
+                            <h1 id="home-title" class="text-xl text-white sm:text-2xl short:sm:text-xl" data-i18n-html="homeTitle">
                                 ¡Hola! soy Julian<span class="sr-only">, desarrollador Unity y XR, Bogotá, Colombia</span>
                             </h1>
                             <div class="ascii-wrap w-full">
-                                <pre class="ascii-name" aria-hidden="true">
+                                <pre class="ascii-name" aria-hidden="true" data-i18n-html="banner">
 @@@@@@@   @@@@@@@@   @@@@@@    @@@@@@   @@@@@@@   @@@@@@@    @@@@@@   @@@       @@@        @@@@@@   @@@@@@@    @@@@@@   @@@@@@@
 @@@@@@@@  @@@@@@@@  @@@@@@@   @@@@@@@@  @@@@@@@@  @@@@@@@@  @@@@@@@@  @@@       @@@       @@@@@@@@  @@@@@@@@  @@@@@@@@  @@@@@@@@
 @@!  @@@  @@!       !@@       @@!  @@@  @@!  @@@  @@!  @@@  @@!  @@@  @@!       @@!       @@!  @@@  @@!  @@@  @@!  @@@  @@!  @@@
@@ -298,7 +304,7 @@
 </span>
                                 </pre>
                             </div>
-                            <p class="max-w-[56ch] text-sm leading-6 sm:text-lg sm:leading-8 lg:text-xl short:sm:text-base short:sm:leading-7">
+                            <p class="max-w-[56ch] text-sm leading-6 sm:text-lg sm:leading-8 lg:text-xl short:sm:text-base short:sm:leading-7" data-i18n-html="intro">
                                 Desarrollador de videojuegos y experiencias de
                                 <span class="text-accent">realidad virtual, aumentada y mixta</span> con
                                 <span class="text-accent">Unity</span> y <span class="text-accent">C#</span>.
@@ -641,7 +647,7 @@ _\ \  __/ (__| |_| | (_) | | | |
                         <div class="flex min-h-0 w-full min-w-0 flex-1 flex-col lg:max-w-xl">
                             <section id="panel-about" class="panel flex min-h-0 flex-col overflow-hidden pb-2" role="tabpanel" data-paginate=".code-line"
                                 aria-labelledby="tab-about" tabindex="0">
-                                <section class="code-window about-code min-h-0" data-viewport aria-label="Perfil en formato HTML"
+                                <section class="code-window about-code min-h-0" data-viewport aria-label="Perfil en formato HTML" data-i18n-html="profileCode"
                                     tabindex="0"><pre class="code sm:hidden"><span class="code-line"><span class="text-blue-400">&lt;div</span> <span class="text-cyan-200">class=</span><span class="text-orange-300">"about-me"</span><span class="text-blue-400">&gt;&lt;p&gt;</span></span><span class="code-line"> Soy desarrollador de</span><span class="code-line"> software enfocado en</span><span class="code-line"> crear productos digitales</span><span class="code-line"> funcionales, intuitivos</span><span class="code-line"> y atractivos, desde</span><span class="code-line"> aplicaciones web hasta</span><span class="code-line"> entornos interactivos. Me</span><span class="code-line"> caracteriza entender el</span><span class="code-line"> porqué de las tecnologías</span><span class="code-line"> que uso, lo que me permite</span><span class="code-line"> aprender rápido y adaptarme</span><span class="code-line"> a nuevas herramientas</span><span class="code-line"> y entornos. Disfruto</span><span class="code-line"> resolver problemas,</span><span class="code-line"> evaluar alternativas</span><span class="code-line"> y convertir ideas en</span><span class="code-line"> productos digitales que</span><span class="code-line"> generan valor, ya sea</span><span class="code-line"> como aplicación o como</span><span class="code-line"> experiencia interactiva.</span><span class="code-line"><span class="text-blue-400">&lt;/p&gt;&lt;/div&gt;</span></span></pre><pre class="code hidden sm:block"><span class="code-line"><span class="text-blue-400">&lt;div</span> <span class="text-cyan-200">class=</span><span class="text-orange-300">"about-me"</span><span class="text-blue-400">&gt;</span></span><span class="code-line">  <span class="text-blue-400">&lt;p&gt;</span></span><span class="code-line">    Soy desarrollador de software enfocado en crear</span><span class="code-line">    productos digitales funcionales, intuitivos y</span><span class="code-line">    atractivos, desde aplicaciones web hasta entornos</span><span class="code-line">    interactivos.</span><span class="code-line">    Me caracteriza entender el porqué de las tecnologías</span><span class="code-line">    que uso, lo que me permite aprender rápido y</span><span class="code-line">    adaptarme a nuevas herramientas y entornos.</span><span class="code-line">    Disfruto resolver problemas, evaluar alternativas</span><span class="code-line">    y convertir ideas en productos digitales que</span><span class="code-line">    generan valor, ya sea como aplicación</span><span class="code-line">    o como experiencia interactiva.</span><span class="code-line">  <span class="text-blue-400">&lt;/p&gt;</span></span><span class="code-line"><span class="text-blue-400">&lt;/div&gt;</span></span></pre></section>
                                 <div class="pager pt-2" data-controls hidden>
                                     <button type="button" class="pager-button" data-prev aria-label="Perfil: página anterior">
@@ -656,7 +662,7 @@ _\ \  __/ (__| |_| | (_) | | | |
 
                             <section id="panel-experience" class="panel flex min-h-0 flex-col overflow-hidden pb-2" role="tabpanel" data-paginate=".code-line"
                                 aria-labelledby="tab-experience" tabindex="0" hidden>
-                                <section class="code-window about-code min-h-0" data-viewport aria-label="Experiencia en formato Markdown"
+                                <section class="code-window about-code min-h-0" data-viewport aria-label="Experiencia en formato Markdown" data-i18n-html="experienceCode"
                                     tabindex="0"><pre class="code sm:hidden"><span class="code-line"><span class="text-red-400"># Experiencia Laboral</span></span><span class="code-line"><span class="text-yellow-400">### Desarrollador Unity</span></span><span class="code-line"><span class="text-yellow-400">**Innovatech VR** |</span></span><span class="code-line"><span class="text-yellow-400">*Sep 2025 – Jun 2026*</span></span><span class="code-line">- Desarrollo de aplicaciones</span><span class="code-line">  VR, AR y MR para</span><span class="code-line">  formación en SST.</span><span class="code-line">- Implementación de</span><span class="code-line">  sistemas reutilizables</span><span class="code-line">  integrados en Meta XR.</span><span class="code-line">- Trabajo en equipo</span><span class="code-line">  multidisciplinario con Git</span><span class="code-line">  y metodologías ágiles.</span><span class="code-line">---</span><span class="code-line"><span class="text-yellow-400">### Desarrollador de Videojuegos</span></span><span class="code-line"><span class="text-yellow-400">**Disruptive IT** |</span></span><span class="code-line"><span class="text-yellow-400">*Jul 2024 – May 2025*</span></span><span class="code-line">- Creación de un videojuego</span><span class="code-line">  educativo multijugador de</span><span class="code-line">  cartas para matemáticas.</span><span class="code-line">- Producción de un</span><span class="code-line">  videojuego 2D enfocado</span><span class="code-line">  en educación ambiental.</span><span class="code-line">- Coordinación técnica con</span><span class="code-line">  Git y metodologías ágiles.</span><span class="code-line"><span class="text-red-300">*SENASOFT 2024:*</span></span><span class="code-line"><span class="text-red-300">1.er puesto en la categoría</span></span><span class="code-line"><span class="text-red-300">Realidad Extendida.</span></span></pre><pre class="code hidden sm:block"><span class="code-line"><span class="text-red-400"># Experiencia Laboral</span></span><span class="code-line"></span><span class="code-line"><span class="text-yellow-400">### Desarrollador Unity</span></span><span class="code-line"><span class="text-yellow-400">**Innovatech VR** | *Sep 2025 – Jun 2026*</span></span><span class="code-line">- Desarrollo de aplicaciones VR, AR y MR para</span><span class="code-line">  formación en SST.</span><span class="code-line">- Implementación de sistemas reutilizables integrados</span><span class="code-line">  en Meta XR.</span><span class="code-line">- Trabajo en equipo multidisciplinario con Git y</span><span class="code-line">  metodologías ágiles.</span><span class="code-line"></span><span class="code-line">---</span><span class="code-line"></span><span class="code-line"><span class="text-yellow-400">### Desarrollador de Videojuegos</span></span><span class="code-line"><span class="text-yellow-400">**Disruptive IT** | *Jul 2024 – May 2025*</span></span><span class="code-line">- Creación de un videojuego educativo multijugador de</span><span class="code-line">  cartas para matemáticas.</span><span class="code-line">- Producción de un videojuego 2D enfocado en educación</span><span class="code-line">  ambiental.</span><span class="code-line">- Coordinación técnica con Git y metodologías ágiles.</span><span class="code-line"></span><span class="code-line"><span class="text-red-300">*SENASOFT 2024:* 1.er puesto en la categoría</span></span><span class="code-line"><span class="text-red-300">Realidad Extendida.</span></span></pre></section>
                                 <div class="pager pt-2" data-controls hidden>
                                     <button type="button" class="pager-button" data-prev aria-label="Experiencia: página anterior">

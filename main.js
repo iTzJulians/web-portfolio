@@ -1,4 +1,6 @@
-﻿const nav = document.querySelector("#mainNav");
+import { en, meta } from "./i18n.js";
+
+const nav = document.querySelector("#mainNav");
 const indicator = document.querySelector("#indicator");
 const sectionTitle = document.querySelector("#section-title");
 const navLinks = [...document.querySelectorAll(".nav-link")];
@@ -7,30 +9,6 @@ const pages = new Map(pageElements.map((page) => [page.dataset.page, page]));
 const routes = ["home", "projects", "about-me", "contact"];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const metaDescription = document.querySelector('meta[name="description"]');
-
-const labels = {
-  home: "Inicio",
-  projects: "Proyectos",
-  "about-me": "Sobre mí",
-  contact: "Contacto",
-};
-
-const titles = {
-  home: "Julian Castellanos | Desarrollador Unity y XR",
-  projects: "Proyectos | Julian Castellanos",
-  "about-me": "Sobre mí | Julian Castellanos",
-  contact: "Contacto | Julian Castellanos",
-};
-
-const descriptions = {
-  home: "Portafolio de Julian Castellanos, desarrollador de videojuegos y realidad extendida (VR, AR, MR) con Unity y C# en Bogotá.",
-  projects:
-    "Videojuegos de Julian Castellanos en game jams y prototipos (Don´t look behind you, Swappy and Switch, Dungeon Onslaught y más), además de proyectos web.",
-  "about-me":
-    "Perfil, experiencia y habilidades de Julian Castellanos, desarrollador Unity con experiencia en videojuegos, realidad extendida y desarrollo web.",
-  contact:
-    "Contacta a Julian Castellanos por GitHub, LinkedIn o correo electrónico.",
-};
 
 const tabButtons = [...document.querySelectorAll('[role="tab"]')];
 
@@ -244,6 +222,113 @@ function refreshLayouts() {
   layoutFrame = window.requestAnimationFrame(runLayouts);
 }
 
+// Language switch. Spanish is the markup itself; English comes from i18n.js.
+// Text nodes and a few attributes are looked up by their Spanish text, and
+// blocks with inline markup (data-i18n-html) are swapped whole by key.
+const LANG_KEY = "lang";
+const TRANSLATED_ATTRS = ["aria-label", "alt", "data-label"];
+const SKIP_TEXT = "script, style, pre, #section-title, [data-i18n-html]";
+const langButtons = [...document.querySelectorAll("[data-lang]")];
+const originalText = new Map();
+const originalAttrs = [];
+const originalHtml = new Map();
+let lang = "es";
+
+const normalize = (text) => text.replace(/\s+/g, " ").trim();
+
+// Keeps the whitespace around the original text so inline layout stays put.
+function withSpacing(original, text) {
+  return original.match(/^\s*/)[0] + text + original.match(/\s*$/)[0];
+}
+
+function collectTranslatable() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (node) =>
+      node.nodeValue.trim() && !node.parentElement.closest(SKIP_TEXT)
+        ? NodeFilter.FILTER_ACCEPT
+        : NodeFilter.FILTER_REJECT,
+  });
+
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (normalize(node.nodeValue) in en.text) {
+      originalText.set(node, node.nodeValue);
+    }
+  }
+
+  document.body.querySelectorAll("*").forEach((element) => {
+    TRANSLATED_ATTRS.forEach((name) => {
+      const value = element.getAttribute(name);
+
+      if (value && normalize(value) in en.text) {
+        originalAttrs.push([element, name, value]);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+    originalHtml.set(element, element.innerHTML);
+  });
+}
+
+function preferredLanguage() {
+  const requested = new URLSearchParams(window.location.search).get("lang");
+  let stored = null;
+
+  try {
+    stored = window.localStorage.getItem(LANG_KEY);
+  } catch {
+    // Storage can be blocked; fall back to the browser language.
+  }
+
+  const choice = requested || stored;
+
+  if (choice === "es" || choice === "en") {
+    return choice;
+  }
+
+  return (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en";
+}
+
+function updateRouteText(route) {
+  sectionTitle.textContent = meta[lang].labels[route];
+  document.title = meta[lang].titles[route];
+
+  if (metaDescription) {
+    metaDescription.setAttribute("content", meta[lang].descriptions[route]);
+  }
+}
+
+function applyLanguage(next) {
+  lang = next;
+  const english = lang === "en";
+
+  originalText.forEach((original, node) => {
+    node.nodeValue = english
+      ? withSpacing(original, en.text[normalize(original)])
+      : original;
+  });
+
+  originalAttrs.forEach(([element, name, original]) => {
+    element.setAttribute(name, english ? en.text[normalize(original)] : original);
+  });
+
+  originalHtml.forEach((original, element) => {
+    const html = en.html[element.dataset.i18nHtml];
+    element.innerHTML = english && html !== undefined ? html : original;
+  });
+
+  document.documentElement.lang = lang;
+  langButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+  });
+
+  try {
+    window.localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    // Not persisted; the choice still applies to this visit.
+  }
+}
+
 let currentPage = null;
 
 function routeFromHash() {
@@ -301,12 +386,7 @@ function showPage(route, { animate = true, focus = true } = {}) {
   });
 
   currentPage = nextPage;
-  sectionTitle.textContent = labels[route];
-  document.title = titles[route];
-
-  if (metaDescription) {
-    metaDescription.setAttribute("content", descriptions[route]);
-  }
+  updateRouteText(route);
 
   updateNavigation(route);
   refreshLayouts();
@@ -434,6 +514,22 @@ document.querySelectorAll('[role="tablist"]').forEach((list) => {
         group[0],
     );
   }
+});
+
+collectTranslatable();
+applyLanguage(preferredLanguage());
+
+langButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.dataset.lang === lang) {
+      return;
+    }
+
+    applyLanguage(button.dataset.lang);
+    updateRouteText(routeFromHash());
+    refreshLayouts();
+    window.requestAnimationFrame(updateIndicator);
+  });
 });
 
 const initialRoute = routeFromHash();

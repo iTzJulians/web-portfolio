@@ -228,6 +228,18 @@
     height: 100%;
   }
 
+  .lang-switch {
+    @apply flex shrink-0 gap-0.5 rounded-md border-2 border-white p-0.5 font-mono text-xs;
+  }
+
+  .lang-option {
+    @apply min-h-7 min-w-8 rounded px-1.5 text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+
+  .lang-option[aria-pressed="true"] {
+    @apply bg-white text-black hover:bg-white;
+  }
+
   .pager {
     @apply flex shrink-0 items-center justify-center gap-3 font-mono text-xs text-gray-300 sm:text-sm;
   }
