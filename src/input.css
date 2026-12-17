@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Wide but short screens (laptops with browser chrome, zoomed displays). */
+@custom-variant short (@media (max-height: 760px));
+
 @source "../index.html";
 @source "../main.js";
 
@@ -296,6 +299,17 @@
     line-height: 1;
   }
 
+  @media (max-height: 760px) {
+    .btn {
+      min-height: 2.75rem;
+    }
+
+    .icon-button {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+
   @supports (font-size: 1cqi) {
     /* 160 columns x 159 rows: 96em wide and 79.5em tall, plus the frame. */
     .ascii-portrait {
@@ -304,6 +318,12 @@
 
     .ascii-name {
       font-size: min(8px, 1.14cqi);
+    }
+
+    @media (max-height: 760px) {
+      .ascii-name {
+        font-size: min(6px, 1.14cqi);
+      }
     }
   }
 
@@ -416,5 +436,42 @@
   .skills-table td::before {
     content: attr(data-label);
     color: var(--color-muted);
+  }
+}
+
+/* Unlayered so it wins over the line-clamp utility. */
+/* Very short viewports (heavy zoom, landscape phones): trim card copy so the image keeps room. */
+@media (max-height: 620px) {
+  .project-card .line-clamp-3,
+  .project-card p.flex-wrap {
+    display: none;
+  }
+}
+
+@media (max-height: 460px) {
+  /* Only image + title fit; the full copy stays one click away. */
+  .project-card > div:last-child > :not(h3) {
+    display: none;
+  }
+
+  .project-card {
+    position: relative;
+  }
+
+  .project-card > div:first-child {
+    min-height: 0;
+  }
+
+  .project-card > div:last-child {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 0.5rem 0.75rem;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.85));
+  }
+
+  .project-card h3 {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
   }
 }
