@@ -140,7 +140,7 @@
   }
 
   .nav-shell {
-    @apply sticky top-3 z-30 isolate mx-auto flex w-fit items-center rounded-lg border-2 border-white bg-canvas/80 px-2 py-1.5 backdrop-blur-sm sm:top-4 sm:px-3;
+    @apply relative z-30 isolate mx-auto flex w-fit shrink-0 items-center rounded-lg border-2 border-white bg-canvas/80 px-2 py-1.5 backdrop-blur-sm sm:px-3;
   }
 
   .nav-indicator {
